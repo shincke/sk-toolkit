@@ -1,19 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/web-components';
 
+import { BUTTON_SIZE_DEFAULT, BUTTON_TYPE_DEFAULT, BUTTON_VARIANT_DEFAULT, type ButtonSize, type ButtonType, type ButtonVariant } from '../../components/sk-button/sk-button.types';
 import { docsPageTemplate, storyStage } from '../storybook-helpers';
 
-const variantOptions = ['primary', 'secondary', 'ghost', 'destructive'] as const;
-const sizeOptions = ['sm', 'md', 'lg'] as const;
+const variantOptions: ButtonVariant[] = ['primary', 'secondary', 'ghost', 'destructive'];
+const sizeOptions: ButtonSize[] = ['sm', 'md', 'lg'];
 const iconOptions = ['none', 'plus', 'check', 'arrow'] as const;
-const typeOptions = ['button', 'submit', 'reset'] as const;
+const typeOptions: ButtonType[] = ['button', 'submit', 'reset'];
 
 // This type represents the API we want to expose in Storybook. It can be a bit
 // broader than the minimal set of props in one story because docs and controls
 // are most useful when readers can explore the full public surface.
 type ButtonStoryArgs = {
   label: string;
-  variant: (typeof variantOptions)[number];
-  size: (typeof sizeOptions)[number];
+  variant: ButtonVariant;
+  size: ButtonSize;
   disabled: boolean;
   loading: boolean;
   fullWidth: boolean;
@@ -26,7 +27,7 @@ type ButtonStoryArgs = {
   download?: string;
   iconLeft: (typeof iconOptions)[number];
   iconRight: (typeof iconOptions)[number];
-  type: (typeof typeOptions)[number];
+  type: ButtonType;
   accessibleLabel?: string;
   skClick?: never;
   skFocus?: never;
@@ -83,8 +84,8 @@ const renderButton = (args: ButtonStoryArgs) => {
 
 const defaultArgs: ButtonStoryArgs = {
   label: 'Primary button',
-  variant: 'primary',
-  size: 'md',
+  variant: BUTTON_VARIANT_DEFAULT,
+  size: BUTTON_SIZE_DEFAULT,
   disabled: false,
   loading: false,
   fullWidth: false,
@@ -97,7 +98,7 @@ const defaultArgs: ButtonStoryArgs = {
   download: undefined,
   iconLeft: 'none',
   iconRight: 'none',
-  type: 'button',
+  type: BUTTON_TYPE_DEFAULT,
   accessibleLabel: 'Primary button',
 };
 
@@ -146,7 +147,7 @@ Use the controls below to explore the button states and API.
       description: 'Visual hierarchy of the button.',
       table: {
         category: 'Props',
-        defaultValue: { summary: 'primary' },
+        defaultValue: { summary: BUTTON_VARIANT_DEFAULT },
       },
     },
     size: {
@@ -155,7 +156,7 @@ Use the controls below to explore the button states and API.
       description: 'Controls the button height and internal spacing.',
       table: {
         category: 'Props',
-        defaultValue: { summary: 'md' },
+        defaultValue: { summary: BUTTON_SIZE_DEFAULT },
       },
     },
     disabled: {
@@ -264,7 +265,7 @@ Use the controls below to explore the button states and API.
       description: 'Native button type when the component renders a button element.',
       table: {
         category: 'Props',
-        defaultValue: { summary: 'button' },
+        defaultValue: { summary: BUTTON_TYPE_DEFAULT },
       },
     },
     accessibleLabel: {

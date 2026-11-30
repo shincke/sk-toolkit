@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/web-components';
-
+import { SPINNER_SIZE_DEFAULT, type SpinnerSize } from '../../components/sk-spinner/sk-spinner.types';
 import { docsPageTemplate, storyStage } from '../storybook-helpers';
 
-const sizeOptions = ['sm', 'md', 'lg', 'xl'] as const;
+const sizeOptions: SpinnerSize[] = ['sm', 'md', 'lg', 'xl'];
 
 type SpinnerStoryArgs = {
-  size: (typeof sizeOptions)[number];
+  size: SpinnerSize;
   label: string;
   paused: boolean;
 };
@@ -22,7 +22,7 @@ const renderSpinner = (args: SpinnerStoryArgs) => {
   return storyStage(buildSpinnerMarkup(args), 'story-stage-clean story-stage-centered');
 };
 const defaultArgs: SpinnerStoryArgs = {
-  size: 'md',
+  size: SPINNER_SIZE_DEFAULT,
   label: 'Loading records...',
   paused: false,
 };
@@ -60,7 +60,7 @@ Use the controls below to explore the spinner states and API.
       description: 'Controls the rendered size of the spinner.',
       table: {
         category: 'Props',
-        defaultValue: { summary: 'md' },
+        defaultValue: { summary: SPINNER_SIZE_DEFAULT },
       },
     },
     label: {

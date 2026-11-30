@@ -7,27 +7,15 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { ButtonSize, ButtonType, ButtonVariant } from "./components/sk-button/sk-button.types";
 import { ChevronDirection, IconName } from "./utils/icons";
-import { SpinnerSize } from "./components/sk-spinner/sk-spinner";
+import { SpinnerSize } from "./components/sk-spinner/sk-spinner.types";
+import { TagColor, TagSize, TagVariant } from "./components/sk-tag/sk-tag.types";
 export { ButtonSize, ButtonType, ButtonVariant } from "./components/sk-button/sk-button.types";
 export { ChevronDirection, IconName } from "./utils/icons";
-export { SpinnerSize } from "./components/sk-spinner/sk-spinner";
+export { SpinnerSize } from "./components/sk-spinner/sk-spinner.types";
+export { TagColor, TagSize, TagVariant } from "./components/sk-tag/sk-tag.types";
 export namespace Components {
-    interface SkBadge {
-        /**
-          * @default 'default'
-         */
-        "color": 'success' | 'warning' | 'error' | 'accent' | 'secondary' | 'default';
-        /**
-          * @default ''
-         */
-        "label": string;
-        /**
-          * @default 'status'
-         */
-        "variant": 'status' | 'filled' | 'category' | 'ai-chip';
-    }
     /**
-     * sk-button triggers an action with a single click or tap and acts as a clear call to action.
+     * <sk-button> triggers an action with a single click or tap and acts as a clear call to action.
      * Variants express a hierarchy of importance so users can quickly identify the main, alternative, supplementary, and destructive actions on a page.
      * It can be used as a button or as a link, depending on whether the `href` property is set.
      */
@@ -276,7 +264,7 @@ export namespace Components {
         "width": string | number;
     }
     /**
-     * sk-spinner is used as a sign that something is loading or being processed on a page.
+     * <sk-spinner> is used as a sign that something is loading or being processed on a page.
      * @prop size - The size of the spinner. Can be one of 'sm', 'md', 'lg', or 'xl'. Default is 'md'.
      * @prop label - The accessible label for the spinner.
      * @prop paused - If true, the spinner animation is paused. Default is false.
@@ -294,6 +282,52 @@ export namespace Components {
           * @default 'md'
          */
         "size": SpinnerSize;
+    }
+    /**
+     * <sk-tag> is a small label for quick recognition and navigation.
+     * Status and filled variants are used for static and non-interactive tags.
+     * Interactive is the only clickable variant and can be used for filtering and performing actions.
+     * If variant is interactive, checkbox and radio attr will work, otherwise they will be ignored.
+     */
+    interface SkTag {
+        "ariaLabel"?: string;
+        /**
+          * @default false
+         */
+        "checkbox": boolean;
+        /**
+          * @default false
+         */
+        "checked": boolean;
+        /**
+          * @default 'default'
+         */
+        "color": TagColor;
+        /**
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * @default false
+         */
+        "external": boolean;
+        "href"?: string;
+        /**
+          * @default ''
+         */
+        "label": string;
+        /**
+          * @default false
+         */
+        "radio": boolean;
+        /**
+          * @default 'sm'
+         */
+        "size": TagSize;
+        /**
+          * @default 'status'
+         */
+        "variant": TagVariant;
     }
     interface SkText {
         /**
@@ -317,10 +351,6 @@ export namespace Components {
         "disabled": boolean;
         "label"?: string;
     }
-}
-export interface SkBadgeCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLSkBadgeElement;
 }
 export interface SkButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -346,35 +376,22 @@ export interface SkSelectCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSkSelectElement;
 }
+export interface SkTagCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSkTagElement;
+}
 export interface SkToggleCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSkToggleElement;
 }
 declare global {
-    interface HTMLSkBadgeElementEventMap {
-        "skClick": MouseEvent;
-    }
-    interface HTMLSkBadgeElement extends Components.SkBadge, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLSkBadgeElementEventMap>(type: K, listener: (this: HTMLSkBadgeElement, ev: SkBadgeCustomEvent<HTMLSkBadgeElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLSkBadgeElementEventMap>(type: K, listener: (this: HTMLSkBadgeElement, ev: SkBadgeCustomEvent<HTMLSkBadgeElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLSkBadgeElement: {
-        prototype: HTMLSkBadgeElement;
-        new (): HTMLSkBadgeElement;
-    };
     interface HTMLSkButtonElementEventMap {
         "skClick": MouseEvent | KeyboardEvent;
         "skFocus": void;
         "skBlur": void;
     }
     /**
-     * sk-button triggers an action with a single click or tap and acts as a clear call to action.
+     * <sk-button> triggers an action with a single click or tap and acts as a clear call to action.
      * Variants express a hierarchy of importance so users can quickly identify the main, alternative, supplementary, and destructive actions on a page.
      * It can be used as a button or as a link, depending on whether the `href` property is set.
      */
@@ -511,7 +528,7 @@ declare global {
         new (): HTMLSkSkeletonElement;
     };
     /**
-     * sk-spinner is used as a sign that something is loading or being processed on a page.
+     * <sk-spinner> is used as a sign that something is loading or being processed on a page.
      * @prop size - The size of the spinner. Can be one of 'sm', 'md', 'lg', or 'xl'. Default is 'md'.
      * @prop label - The accessible label for the spinner.
      * @prop paused - If true, the spinner animation is paused. Default is false.
@@ -521,6 +538,30 @@ declare global {
     var HTMLSkSpinnerElement: {
         prototype: HTMLSkSpinnerElement;
         new (): HTMLSkSpinnerElement;
+    };
+    interface HTMLSkTagElementEventMap {
+        "skClick": MouseEvent | KeyboardEvent;
+        "skChange": boolean;
+    }
+    /**
+     * <sk-tag> is a small label for quick recognition and navigation.
+     * Status and filled variants are used for static and non-interactive tags.
+     * Interactive is the only clickable variant and can be used for filtering and performing actions.
+     * If variant is interactive, checkbox and radio attr will work, otherwise they will be ignored.
+     */
+    interface HTMLSkTagElement extends Components.SkTag, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSkTagElementEventMap>(type: K, listener: (this: HTMLSkTagElement, ev: SkTagCustomEvent<HTMLSkTagElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSkTagElementEventMap>(type: K, listener: (this: HTMLSkTagElement, ev: SkTagCustomEvent<HTMLSkTagElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLSkTagElement: {
+        prototype: HTMLSkTagElement;
+        new (): HTMLSkTagElement;
     };
     interface HTMLSkTextElement extends Components.SkText, HTMLStencilElement {
     }
@@ -546,7 +587,6 @@ declare global {
         new (): HTMLSkToggleElement;
     };
     interface HTMLElementTagNameMap {
-        "sk-badge": HTMLSkBadgeElement;
         "sk-button": HTMLSkButtonElement;
         "sk-caption": HTMLSkCaptionElement;
         "sk-card": HTMLSkCardElement;
@@ -558,28 +598,14 @@ declare global {
         "sk-select": HTMLSkSelectElement;
         "sk-skeleton": HTMLSkSkeletonElement;
         "sk-spinner": HTMLSkSpinnerElement;
+        "sk-tag": HTMLSkTagElement;
         "sk-text": HTMLSkTextElement;
         "sk-toggle": HTMLSkToggleElement;
     }
 }
 declare namespace LocalJSX {
-    interface SkBadge {
-        /**
-          * @default 'default'
-         */
-        "color"?: 'success' | 'warning' | 'error' | 'accent' | 'secondary' | 'default';
-        /**
-          * @default ''
-         */
-        "label"?: string;
-        "onSkClick"?: (event: SkBadgeCustomEvent<MouseEvent>) => void;
-        /**
-          * @default 'status'
-         */
-        "variant"?: 'status' | 'filled' | 'category' | 'ai-chip';
-    }
     /**
-     * sk-button triggers an action with a single click or tap and acts as a clear call to action.
+     * <sk-button> triggers an action with a single click or tap and acts as a clear call to action.
      * Variants express a hierarchy of importance so users can quickly identify the main, alternative, supplementary, and destructive actions on a page.
      * It can be used as a button or as a link, depending on whether the `href` property is set.
      */
@@ -839,7 +865,7 @@ declare namespace LocalJSX {
         "width"?: string | number;
     }
     /**
-     * sk-spinner is used as a sign that something is loading or being processed on a page.
+     * <sk-spinner> is used as a sign that something is loading or being processed on a page.
      * @prop size - The size of the spinner. Can be one of 'sm', 'md', 'lg', or 'xl'. Default is 'md'.
      * @prop label - The accessible label for the spinner.
      * @prop paused - If true, the spinner animation is paused. Default is false.
@@ -857,6 +883,54 @@ declare namespace LocalJSX {
           * @default 'md'
          */
         "size"?: SpinnerSize;
+    }
+    /**
+     * <sk-tag> is a small label for quick recognition and navigation.
+     * Status and filled variants are used for static and non-interactive tags.
+     * Interactive is the only clickable variant and can be used for filtering and performing actions.
+     * If variant is interactive, checkbox and radio attr will work, otherwise they will be ignored.
+     */
+    interface SkTag {
+        "ariaLabel"?: string;
+        /**
+          * @default false
+         */
+        "checkbox"?: boolean;
+        /**
+          * @default false
+         */
+        "checked"?: boolean;
+        /**
+          * @default 'default'
+         */
+        "color"?: TagColor;
+        /**
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * @default false
+         */
+        "external"?: boolean;
+        "href"?: string;
+        /**
+          * @default ''
+         */
+        "label"?: string;
+        "onSkChange"?: (event: SkTagCustomEvent<boolean>) => void;
+        "onSkClick"?: (event: SkTagCustomEvent<MouseEvent | KeyboardEvent>) => void;
+        /**
+          * @default false
+         */
+        "radio"?: boolean;
+        /**
+          * @default 'sm'
+         */
+        "size"?: TagSize;
+        /**
+          * @default 'status'
+         */
+        "variant"?: TagVariant;
     }
     interface SkText {
         /**
@@ -882,11 +956,6 @@ declare namespace LocalJSX {
         "onSkChange"?: (event: SkToggleCustomEvent<boolean>) => void;
     }
 
-    interface SkBadgeAttributes {
-        "variant": 'status' | 'filled' | 'category' | 'ai-chip';
-        "color": 'success' | 'warning' | 'error' | 'accent' | 'secondary' | 'default';
-        "label": string;
-    }
     interface SkButtonAttributes {
         "variant": ButtonVariant;
         "size": ButtonSize;
@@ -974,6 +1043,19 @@ declare namespace LocalJSX {
         "label": string;
         "paused": boolean;
     }
+    interface SkTagAttributes {
+        "variant": TagVariant;
+        "color": TagColor;
+        "size": TagSize;
+        "checkbox": boolean;
+        "radio": boolean;
+        "checked": boolean;
+        "label": string;
+        "disabled": boolean;
+        "href": string;
+        "external": boolean;
+        "ariaLabel": string;
+    }
     interface SkTextAttributes {
         "size": 'lg' | 'md' | 'sm';
         "align": 'left' | 'center';
@@ -986,7 +1068,6 @@ declare namespace LocalJSX {
     }
 
     interface IntrinsicElements {
-        "sk-badge": Omit<SkBadge, keyof SkBadgeAttributes> & { [K in keyof SkBadge & keyof SkBadgeAttributes]?: SkBadge[K] } & { [K in keyof SkBadge & keyof SkBadgeAttributes as `attr:${K}`]?: SkBadgeAttributes[K] } & { [K in keyof SkBadge & keyof SkBadgeAttributes as `prop:${K}`]?: SkBadge[K] };
         "sk-button": Omit<SkButton, keyof SkButtonAttributes> & { [K in keyof SkButton & keyof SkButtonAttributes]?: SkButton[K] } & { [K in keyof SkButton & keyof SkButtonAttributes as `attr:${K}`]?: SkButtonAttributes[K] } & { [K in keyof SkButton & keyof SkButtonAttributes as `prop:${K}`]?: SkButton[K] };
         "sk-caption": Omit<SkCaption, keyof SkCaptionAttributes> & { [K in keyof SkCaption & keyof SkCaptionAttributes]?: SkCaption[K] } & { [K in keyof SkCaption & keyof SkCaptionAttributes as `attr:${K}`]?: SkCaptionAttributes[K] } & { [K in keyof SkCaption & keyof SkCaptionAttributes as `prop:${K}`]?: SkCaption[K] };
         "sk-card": Omit<SkCard, keyof SkCardAttributes> & { [K in keyof SkCard & keyof SkCardAttributes]?: SkCard[K] } & { [K in keyof SkCard & keyof SkCardAttributes as `attr:${K}`]?: SkCardAttributes[K] } & { [K in keyof SkCard & keyof SkCardAttributes as `prop:${K}`]?: SkCard[K] };
@@ -998,6 +1079,7 @@ declare namespace LocalJSX {
         "sk-select": Omit<SkSelect, keyof SkSelectAttributes> & { [K in keyof SkSelect & keyof SkSelectAttributes]?: SkSelect[K] } & { [K in keyof SkSelect & keyof SkSelectAttributes as `attr:${K}`]?: SkSelectAttributes[K] } & { [K in keyof SkSelect & keyof SkSelectAttributes as `prop:${K}`]?: SkSelect[K] };
         "sk-skeleton": Omit<SkSkeleton, keyof SkSkeletonAttributes> & { [K in keyof SkSkeleton & keyof SkSkeletonAttributes]?: SkSkeleton[K] } & { [K in keyof SkSkeleton & keyof SkSkeletonAttributes as `attr:${K}`]?: SkSkeletonAttributes[K] } & { [K in keyof SkSkeleton & keyof SkSkeletonAttributes as `prop:${K}`]?: SkSkeleton[K] };
         "sk-spinner": Omit<SkSpinner, keyof SkSpinnerAttributes> & { [K in keyof SkSpinner & keyof SkSpinnerAttributes]?: SkSpinner[K] } & { [K in keyof SkSpinner & keyof SkSpinnerAttributes as `attr:${K}`]?: SkSpinnerAttributes[K] } & { [K in keyof SkSpinner & keyof SkSpinnerAttributes as `prop:${K}`]?: SkSpinner[K] };
+        "sk-tag": Omit<SkTag, keyof SkTagAttributes> & { [K in keyof SkTag & keyof SkTagAttributes]?: SkTag[K] } & { [K in keyof SkTag & keyof SkTagAttributes as `attr:${K}`]?: SkTagAttributes[K] } & { [K in keyof SkTag & keyof SkTagAttributes as `prop:${K}`]?: SkTag[K] };
         "sk-text": Omit<SkText, keyof SkTextAttributes> & { [K in keyof SkText & keyof SkTextAttributes]?: SkText[K] } & { [K in keyof SkText & keyof SkTextAttributes as `attr:${K}`]?: SkTextAttributes[K] } & { [K in keyof SkText & keyof SkTextAttributes as `prop:${K}`]?: SkText[K] };
         "sk-toggle": Omit<SkToggle, keyof SkToggleAttributes> & { [K in keyof SkToggle & keyof SkToggleAttributes]?: SkToggle[K] } & { [K in keyof SkToggle & keyof SkToggleAttributes as `attr:${K}`]?: SkToggleAttributes[K] } & { [K in keyof SkToggle & keyof SkToggleAttributes as `prop:${K}`]?: SkToggle[K] };
     }
@@ -1006,9 +1088,8 @@ export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
-            "sk-badge": LocalJSX.IntrinsicElements["sk-badge"] & JSXBase.HTMLAttributes<HTMLSkBadgeElement>;
             /**
-             * sk-button triggers an action with a single click or tap and acts as a clear call to action.
+             * <sk-button> triggers an action with a single click or tap and acts as a clear call to action.
              * Variants express a hierarchy of importance so users can quickly identify the main, alternative, supplementary, and destructive actions on a page.
              * It can be used as a button or as a link, depending on whether the `href` property is set.
              */
@@ -1029,12 +1110,19 @@ declare module "@stencil/core" {
             "sk-select": LocalJSX.IntrinsicElements["sk-select"] & JSXBase.HTMLAttributes<HTMLSkSelectElement>;
             "sk-skeleton": LocalJSX.IntrinsicElements["sk-skeleton"] & JSXBase.HTMLAttributes<HTMLSkSkeletonElement>;
             /**
-             * sk-spinner is used as a sign that something is loading or being processed on a page.
+             * <sk-spinner> is used as a sign that something is loading or being processed on a page.
              * @prop size - The size of the spinner. Can be one of 'sm', 'md', 'lg', or 'xl'. Default is 'md'.
              * @prop label - The accessible label for the spinner.
              * @prop paused - If true, the spinner animation is paused. Default is false.
              */
             "sk-spinner": LocalJSX.IntrinsicElements["sk-spinner"] & JSXBase.HTMLAttributes<HTMLSkSpinnerElement>;
+            /**
+             * <sk-tag> is a small label for quick recognition and navigation.
+             * Status and filled variants are used for static and non-interactive tags.
+             * Interactive is the only clickable variant and can be used for filtering and performing actions.
+             * If variant is interactive, checkbox and radio attr will work, otherwise they will be ignored.
+             */
+            "sk-tag": LocalJSX.IntrinsicElements["sk-tag"] & JSXBase.HTMLAttributes<HTMLSkTagElement>;
             "sk-text": LocalJSX.IntrinsicElements["sk-text"] & JSXBase.HTMLAttributes<HTMLSkTextElement>;
             "sk-toggle": LocalJSX.IntrinsicElements["sk-toggle"] & JSXBase.HTMLAttributes<HTMLSkToggleElement>;
         }
