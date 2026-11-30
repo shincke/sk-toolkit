@@ -1,37 +1,46 @@
 import type { Meta, StoryObj } from '@storybook/web-components';
 
-import { storyGrid, storyPage, storySection, storyStack } from '../storybook-helpers';
+import { defaultDocsParameters, joinAttributes, skArgTable, storyStage, wrapCustomElement } from '../storybook-helpers';
 
-const meta: Meta = {
+type SkeletonStoryArgs = {
+  variant: 'grid' | 'list' | 'text-block';
+  width: string;
+};
+
+const buildSkeletonMarkup = (args: SkeletonStoryArgs) =>
+  wrapCustomElement('sk-skeleton', joinAttributes([
+    ['variant', args.variant],
+    ['width', args.width],
+  ]));
+
+const defaultArgs: SkeletonStoryArgs = {
+  variant: 'text-block',
+  width: '100%',
+};
+
+const meta: Meta<SkeletonStoryArgs> = {
   title: 'Components/Skeleton',
   component: 'sk-skeleton',
   tags: ['autodocs'],
-  parameters: {
-    layout: 'padded',
+  parameters: defaultDocsParameters('`<sk-skeleton>` shows loading placeholders with `aria-busy="true"`.'),
+  args: defaultArgs,
+  argTypes: {
+    variant: { control: 'select', options: ['grid', 'list', 'text-block'], ...skArgTable('Props') },
+    width: { control: 'text', ...skArgTable('Props') },
   },
+  render: (args) => storyStage(buildSkeletonMarkup(args), 'story-stage-clean'),
 };
 
 export default meta;
 
-type Story = StoryObj;
+type Story = StoryObj<SkeletonStoryArgs>;
 
-export const Overview: Story = {
-  render: () =>
-    storyPage(
-      storySection(
-        'Grid Variant',
-        storyGrid(
-          4,
-          '<sk-skeleton variant="grid"></sk-skeleton>',
-          '<sk-skeleton variant="grid"></sk-skeleton>',
-          '<sk-skeleton variant="grid"></sk-skeleton>',
-          '<sk-skeleton variant="grid"></sk-skeleton>',
-        ),
-      ),
-      storySection(
-        'List Variant',
-        storyStack('<sk-skeleton variant="list"></sk-skeleton>', '<sk-skeleton variant="list"></sk-skeleton>', '<sk-skeleton variant="list"></sk-skeleton>'),
-      ),
-      storySection('Text Block Variant', '<sk-skeleton variant="text-block"></sk-skeleton>'),
-    ),
+export const Default: Story = {};
+
+export const List: Story = {
+  args: { variant: 'list', width: '360px' },
+};
+
+export const Grid: Story = {
+  args: { variant: 'grid', width: '480px' },
 };

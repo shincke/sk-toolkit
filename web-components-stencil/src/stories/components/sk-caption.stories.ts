@@ -1,26 +1,41 @@
 import type { Meta, StoryObj } from '@storybook/web-components';
 
-import { storyGrid, storyPage, storyPanel, storySection } from '../storybook-helpers';
+import { defaultDocsParameters, joinAttributes, skArgTable, storyStage, wrapCustomElement } from '../storybook-helpers';
 
-const meta: Meta = {
+type CaptionStoryArgs = {
+  align: 'left' | 'center';
+  text: string;
+};
+
+const buildCaptionMarkup = (args: CaptionStoryArgs) =>
+  wrapCustomElement('sk-caption', joinAttributes([['align', args.align]]), args.text);
+
+const defaultArgs: CaptionStoryArgs = {
+  align: 'left',
+  text: 'Supporting caption text',
+};
+
+const meta: Meta<CaptionStoryArgs> = {
   title: 'Components/Caption',
   component: 'sk-caption',
   tags: ['autodocs'],
-  parameters: {
-    layout: 'centered',
+  parameters: defaultDocsParameters('`<sk-caption>` renders secondary text with optional alignment.'),
+  args: defaultArgs,
+  argTypes: {
+    align: { control: 'select', options: ['left', 'center'], ...skArgTable('Props') },
+    text: { control: 'text', description: 'Slot content for the story canvas.', ...skArgTable('Story Controls') },
   },
+  render: (args) => storyStage(buildCaptionMarkup(args)),
 };
 
 export default meta;
 
-type Story = StoryObj;
+type Story = StoryObj<CaptionStoryArgs>;
 
-export const Overview: Story = {
-  render: () =>
-    storyPage(
-      storySection(
-        'Alignment',
-        storyGrid(2, storyPanel('<sk-caption>Left aligned caption</sk-caption>'), storyPanel('<sk-caption align="center">Center aligned caption</sk-caption>')),
-      ),
-    ),
+export const Default: Story = {
+  parameters: { docs: { source: { code: buildCaptionMarkup(defaultArgs) } } },
+};
+
+export const Centered: Story = {
+  args: { align: 'center', text: 'Centered caption' },
 };

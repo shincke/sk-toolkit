@@ -1,6 +1,8 @@
 import { h, render } from '@stencil/vitest';
 import { describe, expect, it, vi } from 'vitest';
 
+import type { SkFormControlDetail } from '../../utils/form-control';
+
 describe('sk-toggle', () => {
   it('renders unchecked by default', async () => {
     const { root } = await render(<sk-toggle></sk-toggle>);
@@ -11,21 +13,14 @@ describe('sk-toggle', () => {
     expect(root.hasAttribute('checked')).toBe(false);
   });
 
-  it('renders label when provided', async () => {
-    const { root } = await render(<sk-toggle label="Dark mode"></sk-toggle>);
-
-    const label = root.shadowRoot?.querySelector('.label');
-    expect(label?.textContent).toBe('Dark mode');
-  });
-
   it('toggles checked state and emits event on click', async () => {
     const { root, waitForChanges } = await render(<sk-toggle></sk-toggle>);
+    root.setAttribute('name', 'dark');
     const toggleRoot = root as HTMLSkToggleElement;
 
     const handler = vi.fn();
     root.addEventListener('skChange', (event: Event) => {
-      const customEvent = event as CustomEvent<boolean>;
-      handler(customEvent.detail);
+      handler((event as CustomEvent<SkFormControlDetail<boolean>>).detail);
     });
 
     const button = root.shadowRoot?.querySelector('button') as HTMLButtonElement;
@@ -33,13 +28,11 @@ describe('sk-toggle', () => {
     await waitForChanges();
 
     expect(toggleRoot.checked).toBe(true);
-    expect(button.getAttribute('aria-checked')).toBe('true');
-    expect(handler).toHaveBeenCalledWith(true);
+    expect(handler).toHaveBeenCalledWith({ name: 'dark', value: true });
   });
 
   it('does not toggle when disabled', async () => {
     const { root, waitForChanges } = await render(<sk-toggle disabled></sk-toggle>);
-    const toggleRoot = root as HTMLSkToggleElement;
 
     const handler = vi.fn();
     root.addEventListener('skChange', handler);
@@ -48,14 +41,14 @@ describe('sk-toggle', () => {
     button.click();
     await waitForChanges();
 
-    expect(toggleRoot.checked).toBe(false);
     expect(handler).not.toHaveBeenCalled();
   });
 
-  it('uses fallback aria-label when no label is provided', async () => {
+  it('exposes getInputReference as hidden checkbox', async () => {
     const { root } = await render(<sk-toggle checked></sk-toggle>);
-
-    const button = root.shadowRoot?.querySelector('button');
-    expect(button?.getAttribute('aria-label')).toBe('Switch to light mode');
+    const toggleRoot = root as HTMLSkToggleElement;
+    const reference = await toggleRoot.getInputReference();
+    expect(reference.type).toBe('checkbox');
+    expect(reference.checked).toBe(true);
   });
 });

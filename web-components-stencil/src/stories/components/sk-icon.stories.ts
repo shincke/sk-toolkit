@@ -1,50 +1,80 @@
 import type { Meta, StoryObj } from '@storybook/web-components';
 
-import { storyGrid, storyPage, storyPanel, storySection } from '../storybook-helpers';
+import { defaultDocsParameters, joinAttributes, skArgTable, storyGrid, storyPage, storyPanel, storySection } from '../storybook-helpers';
 
-const meta: Meta = {
+type IconStoryArgs = {
+  name: string;
+  size: number;
+  dir: string;
+  decorative: boolean;
+  accessibleLabel: string;
+};
+
+const iconNames = ['arrow', 'plus', 'close', 'menu', 'search', 'chevron', 'check', 'external', 'moon', 'sun', 'mail', 'github', 'instagram'];
+
+const buildIconMarkup = (args: IconStoryArgs) => {
+  const attributes = joinAttributes([
+    ['name', args.name],
+    ['size', args.size],
+    ['dir', args.name === 'chevron' ? args.dir : undefined],
+    ['aria-hidden', args.decorative ? true : undefined],
+    ['aria-label', args.decorative ? undefined : args.accessibleLabel || args.name],
+  ]);
+
+  return `<sk-icon ${attributes}></sk-icon>`;
+};
+
+const defaultArgs: IconStoryArgs = {
+  name: 'arrow',
+  size: 24,
+  dir: 'down',
+  decorative: false,
+  accessibleLabel: 'Arrow',
+};
+
+const meta: Meta<IconStoryArgs> = {
   title: 'Components/Icon',
   component: 'sk-icon',
   tags: ['autodocs'],
-  parameters: {
-    layout: 'padded',
+  parameters: defaultDocsParameters(
+    '`<sk-icon>` renders SVG icons. Use `aria-label` when the icon conveys meaning; use `aria-hidden` when decorative.',
+  ),
+  args: defaultArgs,
+  argTypes: {
+    name: { control: 'select', options: iconNames, ...skArgTable('Props') },
+    size: { control: 'number', ...skArgTable('Props') },
+    dir: { control: 'select', options: ['down', 'up', 'left', 'right'], ...skArgTable('Props') },
+    decorative: { control: 'boolean', description: 'Sets aria-hidden on the icon.', ...skArgTable('Story Controls') },
+    accessibleLabel: { control: 'text', name: 'aria-label', ...skArgTable('Props') },
   },
+  render: (args) => buildIconMarkup(args),
 };
 
 export default meta;
 
-type Story = StoryObj;
+type Story = StoryObj<IconStoryArgs>;
 
-const iconTile = (icon: string, label: string) =>
-  storyPanel(`
-    <div style="display: grid; gap: 8px; justify-items: center; text-align: center;">
-      ${icon}
-      <sk-caption>${label}</sk-caption>
-    </div>
-  `);
+export const Default: Story = {
+  parameters: { docs: { source: { code: buildIconMarkup(defaultArgs) } } },
+};
 
-export const Overview: Story = {
+export const Library: Story = {
   render: () =>
     storyPage(
       storySection(
-        'Library',
+        'Catalogue',
         storyGrid(
           4,
-          iconTile('<sk-icon name="arrow" size="24" aria-label="Arrow"></sk-icon>', 'Arrow'),
-          iconTile('<sk-icon name="plus" size="24" aria-label="Add"></sk-icon>', 'Plus'),
-          iconTile('<sk-icon name="close" size="24" aria-label="Close"></sk-icon>', 'Close'),
-          iconTile('<sk-icon name="menu" size="24" aria-label="Menu"></sk-icon>', 'Menu'),
-          iconTile('<sk-icon name="search" size="24" aria-label="Search"></sk-icon>', 'Search'),
-          iconTile('<sk-icon name="chevron" size="24" dir="down" aria-label="Chevron down"></sk-icon>', 'Chevron Down'),
-          iconTile('<sk-icon name="chevron" size="24" dir="up" aria-label="Chevron up"></sk-icon>', 'Chevron Up'),
-          iconTile('<sk-icon name="check" size="24" aria-label="Check"></sk-icon>', 'Check'),
-          iconTile('<sk-icon name="external" size="24" aria-label="External"></sk-icon>', 'External'),
-          iconTile('<sk-icon name="moon" size="24" aria-label="Moon"></sk-icon>', 'Moon'),
-          iconTile('<sk-icon name="sun" size="24" aria-label="Sun"></sk-icon>', 'Sun'),
-          iconTile('<sk-icon name="mail" size="24" aria-label="Mail"></sk-icon>', 'Mail'),
-          iconTile('<sk-icon name="github" size="24" aria-label="GitHub"></sk-icon>', 'GitHub'),
-          iconTile('<sk-icon name="instagram" size="24" aria-label="Instagram"></sk-icon>', 'Instagram'),
+          ...iconNames.map((name) =>
+            storyPanel(
+              `<div style="display:grid; gap:8px; justify-items:center; text-align:center;">
+                <sk-icon name="${name}" size="24" aria-label="${name}"></sk-icon>
+                <sk-caption>${name}</sk-caption>
+              </div>`,
+            ),
+          ),
         ),
       ),
     ),
+  parameters: { docs: { disable: true } },
 };

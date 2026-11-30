@@ -1,5 +1,10 @@
 import { Component, h, Host, Prop } from '@stencil/core';
 
+/**
+ * `<sk-text>` renders body copy at configurable sizes and alignment.
+ *
+ * @slot default - Text content
+ */
 @Component({
   tag: 'sk-text',
   styleUrl: './sk-text.css',

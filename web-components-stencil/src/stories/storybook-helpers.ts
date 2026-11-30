@@ -1,5 +1,37 @@
+import type { Meta } from '@storybook/web-components';
 import { Controls, Description, Primary, Title } from '@storybook/blocks';
 import { createElement, Fragment } from 'react';
+
+export type SkArgTypeCategory = 'Props' | 'Events' | 'Slots' | 'CSS Shadow Parts' | 'Story Controls';
+
+export const skArgTable = (category: SkArgTypeCategory) => ({ table: { category } });
+
+type AttributeValue = string | boolean | number | undefined | null;
+
+export const joinAttributes = (entries: Array<[string, AttributeValue]>) =>
+  entries
+    .filter(([, value]) => value !== undefined && value !== null && value !== false && value !== '')
+    .map(([key, value]) => (value === true ? key : `${key}="${String(value)}"`))
+    .join(' ');
+
+export const wrapCustomElement = (tag: string, attributeString: string, inner = '') => {
+  const attributes = attributeString.trim();
+  const open = attributes ? `<${tag} ${attributes}>` : `<${tag}>`;
+  return inner ? `${open}${inner}</${tag}>` : `${open}</${tag}>`;
+};
+
+export const defaultDocsParameters = (componentDescription: string): Meta['parameters'] => ({
+  layout: 'padded',
+  docs: {
+    page: docsPageTemplate,
+    description: {
+      component: `${componentDescription}
+
+## API
+Use the controls below to explore props and states.`,
+    },
+  },
+});
 
 export const storyPage = (...sections: string[]) => `<div class="story-page">${sections.join('')}</div>`;
 

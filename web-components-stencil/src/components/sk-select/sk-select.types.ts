@@ -1,0 +1,1 @@
+export type { SkFormControlDetail } from '../../utils/form-control';

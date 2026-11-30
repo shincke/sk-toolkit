@@ -1,5 +1,12 @@
 import { Component, Element, Event, EventEmitter, h, Host, Prop, State, Watch } from '@stencil/core';
 
+/**
+ * `<sk-drawer>` is a slide-in panel with focus trap, Escape-to-close, and focus restore.
+ *
+ * @slot default - Drawer body content
+ * @slot header - Optional header (replaces built-in title row)
+ * @slot footer - Optional footer actions
+ */
 @Component({
   tag: 'sk-drawer',
   styleUrl: './sk-drawer.css',

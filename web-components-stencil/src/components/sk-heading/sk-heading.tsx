@@ -1,5 +1,10 @@
 import { Component, h, Host, Prop } from '@stencil/core';
 
+/**
+ * `<sk-heading>` renders semantic headings mapped from the `size` prop.
+ *
+ * @slot default - Heading text
+ */
 @Component({
   tag: 'sk-heading',
   styleUrl: './sk-heading.css',

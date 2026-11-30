@@ -1,6 +1,11 @@
 import { Component, Element, Event, EventEmitter, h, Host, Prop } from '@stencil/core';
 import { renderImagePlaceholder } from '../../utils/image-placeholder';
 
+/**
+ * `<sk-card>` groups related content with optional image and selection states.
+ *
+ * @slot default - Card body content
+ */
 @Component({
   tag: 'sk-card',
   styleUrl: './sk-card.css',

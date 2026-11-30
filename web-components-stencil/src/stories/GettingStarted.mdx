@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Getting Started/Overview" />
+
+# SK Toolkit
+
+Stencil web components (`sk-*`) with token-based styling and Storybook documentation.
+
+## Run locally
+
+From `web-components-stencil/`:
+
+```bash
+npm run storybook
+```
+
+Stencil builds to `dist/` first; Storybook loads the ESM runtime from that output.
+
+## Themes
+
+Use the **backgrounds** toolbar to switch **Light** and **Dark**. Tokens live in `src/global/tokens.css`.
+
+## Standards
+
+- Repo rules: `docs/STANDARDS.md`
+- Agent checklists: `AGENTS.md`
+- External reference: [dh-io-workbench/core components](https://mercedes-benz.ghe.com/dh-io-workbench/core/tree/develop/packages/core/src/components)
+
+## Components
+
+| Tag | Purpose |
+|-----|---------|
+| sk-button | Primary actions |
+| sk-input, sk-select, sk-toggle | Form controls (form-associated) |
+| sk-tag | Labels and filters |
+| sk-spinner, sk-skeleton | Loading states |
+| sk-card | Content grouping |
+| sk-drawer | Overlay panel |
+| sk-caption, sk-heading, sk-text | Typography |
+| sk-icon | Icons |
+
+See **Patterns** for composed examples such as forms and record cards.

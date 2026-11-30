@@ -7,10 +7,14 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { ButtonSize, ButtonType, ButtonVariant } from "./components/sk-button/sk-button.types";
 import { ChevronDirection, IconName } from "./utils/icons";
+import { InputType } from "./components/sk-input/sk-input.types";
+import { SkFormControlDetail } from "./utils/form-control";
 import { SpinnerSize } from "./components/sk-spinner/sk-spinner.types";
 import { TagColor, TagSize, TagVariant } from "./components/sk-tag/sk-tag.types";
 export { ButtonSize, ButtonType, ButtonVariant } from "./components/sk-button/sk-button.types";
 export { ChevronDirection, IconName } from "./utils/icons";
+export { InputType } from "./components/sk-input/sk-input.types";
+export { SkFormControlDetail } from "./utils/form-control";
 export { SpinnerSize } from "./components/sk-spinner/sk-spinner.types";
 export { TagColor, TagSize, TagVariant } from "./components/sk-tag/sk-tag.types";
 export namespace Components {
@@ -59,12 +63,18 @@ export namespace Components {
          */
         "variant": ButtonVariant;
     }
+    /**
+     * `<sk-caption>` renders secondary, supporting text with optional alignment.
+     */
     interface SkCaption {
         /**
           * @default 'left'
          */
         "align": 'left' | 'center';
     }
+    /**
+     * `<sk-card>` groups related content with optional image and selection states.
+     */
     interface SkCard {
         "accessibleLabel"?: string;
         /**
@@ -92,6 +102,9 @@ export namespace Components {
          */
         "variant": 'default' | 'image' | 'selected';
     }
+    /**
+     * `<sk-drawer>` is a slide-in panel with focus trap, Escape-to-close, and focus restore.
+     */
     interface SkDrawer {
         "accessibleLabel"?: string;
         /**
@@ -115,6 +128,9 @@ export namespace Components {
          */
         "width": number | string;
     }
+    /**
+     * `<sk-heading>` renders semantic headings mapped from the `size` prop.
+     */
     interface SkHeading {
         /**
           * @default 'left'
@@ -152,6 +168,9 @@ export namespace Components {
          */
         "size": number;
     }
+    /**
+     * `<sk-input>` is a form-associated text field with label, hint, and error messaging.
+     */
     interface SkInput {
         "accessibleLabel"?: string;
         /**
@@ -162,6 +181,7 @@ export namespace Components {
           * @default false
          */
         "error": string | boolean;
+        "getInputReference": () => Promise<HTMLInputElement>;
         /**
           * @default ''
          */
@@ -170,76 +190,45 @@ export namespace Components {
           * @default ''
          */
         "label": string;
+        "name"?: string;
         /**
           * @default ''
          */
         "placeholder": string;
         /**
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * @default false
+         */
+        "required": boolean;
+        "setBlur": () => Promise<void>;
+        "setFocus": () => Promise<void>;
+        /**
           * @default 'text'
          */
-        "type": 'text' | 'email' | 'password' | 'number' | 'search' | 'tel' | 'url';
+        "type": InputType;
         /**
           * @default ''
          */
         "value": string;
     }
-    interface SkRecordCard {
-        "accessibleLabel"?: string;
-        /**
-          * @default ''
-         */
-        "artist": string;
-        /**
-          * @default ''
-         */
-        "condition": 'VERY GOOD' | 'GOOD' | 'RARE' | 'NM' | 'VG' | 'VG+' | 'G' | '';
-        /**
-          * @default ''
-         */
-        "genre": string;
-        /**
-          * @default ''
-         */
-        "imageAlt": string;
-        /**
-          * @default ''
-         */
-        "imageSrc": string;
-        /**
-          * @default true
-         */
-        "inStock": boolean;
-        /**
-          * @default ''
-         */
-        "label": string;
-        /**
-          * @default 0
-         */
-        "price": number;
-        /**
-          * @default ''
-         */
-        "recordTitle": string;
-        /**
-          * @default 'grid'
-         */
-        "variant": 'list' | 'grid' | 'detail';
-        /**
-          * @default ''
-         */
-        "year": string;
-    }
+    /**
+     * `<sk-select>` is a form-associated dropdown for choosing one option from a list.
+     */
     interface SkSelect {
         "accessibleLabel"?: string;
         /**
           * @default false
          */
         "disabled": boolean;
+        "getInputReference": () => Promise<HTMLSelectElement>;
         /**
           * @default ''
          */
         "label": string;
+        "name"?: string;
         /**
           * @default []
          */
@@ -249,10 +238,19 @@ export namespace Components {
          */
         "placeholder": string;
         /**
+          * @default false
+         */
+        "required": boolean;
+        "setBlur": () => Promise<void>;
+        "setFocus": () => Promise<void>;
+        /**
           * @default null
          */
         "value": string | null;
     }
+    /**
+     * `<sk-skeleton>` displays a loading placeholder with `aria-busy` semantics.
+     */
     interface SkSkeleton {
         /**
           * @default 'text-block'
@@ -329,6 +327,9 @@ export namespace Components {
          */
         "variant": TagVariant;
     }
+    /**
+     * `<sk-text>` renders body copy at configurable sizes and alignment.
+     */
     interface SkText {
         /**
           * @default 'left'
@@ -339,6 +340,9 @@ export namespace Components {
          */
         "size": 'lg' | 'md' | 'sm';
     }
+    /**
+     * `<sk-toggle>` is a form-associated switch for boolean settings.
+     */
     interface SkToggle {
         "accessibleLabel"?: string;
         /**
@@ -349,7 +353,15 @@ export namespace Components {
           * @default false
          */
         "disabled": boolean;
+        /**
+          * @default 'on'
+         */
+        "formValue": string;
+        "getInputReference": () => Promise<HTMLInputElement>;
         "label"?: string;
+        "name"?: string;
+        "setBlur": () => Promise<void>;
+        "setFocus": () => Promise<void>;
     }
 }
 export interface SkButtonCustomEvent<T> extends CustomEvent<T> {
@@ -367,10 +379,6 @@ export interface SkDrawerCustomEvent<T> extends CustomEvent<T> {
 export interface SkInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSkInputElement;
-}
-export interface SkRecordCardCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLSkRecordCardElement;
 }
 export interface SkSelectCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -409,6 +417,9 @@ declare global {
         prototype: HTMLSkButtonElement;
         new (): HTMLSkButtonElement;
     };
+    /**
+     * `<sk-caption>` renders secondary, supporting text with optional alignment.
+     */
     interface HTMLSkCaptionElement extends Components.SkCaption, HTMLStencilElement {
     }
     var HTMLSkCaptionElement: {
@@ -418,6 +429,9 @@ declare global {
     interface HTMLSkCardElementEventMap {
         "skClick": MouseEvent | KeyboardEvent;
     }
+    /**
+     * `<sk-card>` groups related content with optional image and selection states.
+     */
     interface HTMLSkCardElement extends Components.SkCard, HTMLStencilElement {
         addEventListener<K extends keyof HTMLSkCardElementEventMap>(type: K, listener: (this: HTMLSkCardElement, ev: SkCardCustomEvent<HTMLSkCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -435,6 +449,9 @@ declare global {
     interface HTMLSkDrawerElementEventMap {
         "skClose": void;
     }
+    /**
+     * `<sk-drawer>` is a slide-in panel with focus trap, Escape-to-close, and focus restore.
+     */
     interface HTMLSkDrawerElement extends Components.SkDrawer, HTMLStencilElement {
         addEventListener<K extends keyof HTMLSkDrawerElementEventMap>(type: K, listener: (this: HTMLSkDrawerElement, ev: SkDrawerCustomEvent<HTMLSkDrawerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -449,6 +466,9 @@ declare global {
         prototype: HTMLSkDrawerElement;
         new (): HTMLSkDrawerElement;
     };
+    /**
+     * `<sk-heading>` renders semantic headings mapped from the `size` prop.
+     */
     interface HTMLSkHeadingElement extends Components.SkHeading, HTMLStencilElement {
     }
     var HTMLSkHeadingElement: {
@@ -468,11 +488,14 @@ declare global {
         new (): HTMLSkIconElement;
     };
     interface HTMLSkInputElementEventMap {
-        "skChange": string;
-        "skInput": string;
-        "skBlur": string;
-        "skFocus": string;
+        "skChange": SkFormControlDetail<string>;
+        "skInput": SkFormControlDetail<string>;
+        "skBlur": SkFormControlDetail<string>;
+        "skFocus": SkFormControlDetail<string>;
     }
+    /**
+     * `<sk-input>` is a form-associated text field with label, hint, and error messaging.
+     */
     interface HTMLSkInputElement extends Components.SkInput, HTMLStencilElement {
         addEventListener<K extends keyof HTMLSkInputElementEventMap>(type: K, listener: (this: HTMLSkInputElement, ev: SkInputCustomEvent<HTMLSkInputElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -487,26 +510,15 @@ declare global {
         prototype: HTMLSkInputElement;
         new (): HTMLSkInputElement;
     };
-    interface HTMLSkRecordCardElementEventMap {
-        "skAddToSelection": MouseEvent | KeyboardEvent;
-    }
-    interface HTMLSkRecordCardElement extends Components.SkRecordCard, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLSkRecordCardElementEventMap>(type: K, listener: (this: HTMLSkRecordCardElement, ev: SkRecordCardCustomEvent<HTMLSkRecordCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLSkRecordCardElementEventMap>(type: K, listener: (this: HTMLSkRecordCardElement, ev: SkRecordCardCustomEvent<HTMLSkRecordCardElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLSkRecordCardElement: {
-        prototype: HTMLSkRecordCardElement;
-        new (): HTMLSkRecordCardElement;
-    };
     interface HTMLSkSelectElementEventMap {
-        "skChange": string | null;
+        "skChange": SkFormControlDetail<string | null>;
+        "skInput": SkFormControlDetail<string | null>;
+        "skFocus": SkFormControlDetail<string | null>;
+        "skBlur": SkFormControlDetail<string | null>;
     }
+    /**
+     * `<sk-select>` is a form-associated dropdown for choosing one option from a list.
+     */
     interface HTMLSkSelectElement extends Components.SkSelect, HTMLStencilElement {
         addEventListener<K extends keyof HTMLSkSelectElementEventMap>(type: K, listener: (this: HTMLSkSelectElement, ev: SkSelectCustomEvent<HTMLSkSelectElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -521,6 +533,9 @@ declare global {
         prototype: HTMLSkSelectElement;
         new (): HTMLSkSelectElement;
     };
+    /**
+     * `<sk-skeleton>` displays a loading placeholder with `aria-busy` semantics.
+     */
     interface HTMLSkSkeletonElement extends Components.SkSkeleton, HTMLStencilElement {
     }
     var HTMLSkSkeletonElement: {
@@ -563,6 +578,9 @@ declare global {
         prototype: HTMLSkTagElement;
         new (): HTMLSkTagElement;
     };
+    /**
+     * `<sk-text>` renders body copy at configurable sizes and alignment.
+     */
     interface HTMLSkTextElement extends Components.SkText, HTMLStencilElement {
     }
     var HTMLSkTextElement: {
@@ -570,8 +588,13 @@ declare global {
         new (): HTMLSkTextElement;
     };
     interface HTMLSkToggleElementEventMap {
-        "skChange": boolean;
+        "skChange": SkFormControlDetail<boolean>;
+        "skFocus": SkFormControlDetail<boolean>;
+        "skBlur": SkFormControlDetail<boolean>;
     }
+    /**
+     * `<sk-toggle>` is a form-associated switch for boolean settings.
+     */
     interface HTMLSkToggleElement extends Components.SkToggle, HTMLStencilElement {
         addEventListener<K extends keyof HTMLSkToggleElementEventMap>(type: K, listener: (this: HTMLSkToggleElement, ev: SkToggleCustomEvent<HTMLSkToggleElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -594,7 +617,6 @@ declare global {
         "sk-heading": HTMLSkHeadingElement;
         "sk-icon": HTMLSkIconElement;
         "sk-input": HTMLSkInputElement;
-        "sk-record-card": HTMLSkRecordCardElement;
         "sk-select": HTMLSkSelectElement;
         "sk-skeleton": HTMLSkSkeletonElement;
         "sk-spinner": HTMLSkSpinnerElement;
@@ -652,12 +674,18 @@ declare namespace LocalJSX {
          */
         "variant"?: ButtonVariant;
     }
+    /**
+     * `<sk-caption>` renders secondary, supporting text with optional alignment.
+     */
     interface SkCaption {
         /**
           * @default 'left'
          */
         "align"?: 'left' | 'center';
     }
+    /**
+     * `<sk-card>` groups related content with optional image and selection states.
+     */
     interface SkCard {
         "accessibleLabel"?: string;
         /**
@@ -686,6 +714,9 @@ declare namespace LocalJSX {
          */
         "variant"?: 'default' | 'image' | 'selected';
     }
+    /**
+     * `<sk-drawer>` is a slide-in panel with focus trap, Escape-to-close, and focus restore.
+     */
     interface SkDrawer {
         "accessibleLabel"?: string;
         /**
@@ -710,6 +741,9 @@ declare namespace LocalJSX {
          */
         "width"?: number | string;
     }
+    /**
+     * `<sk-heading>` renders semantic headings mapped from the `size` prop.
+     */
     interface SkHeading {
         /**
           * @default 'left'
@@ -747,6 +781,9 @@ declare namespace LocalJSX {
          */
         "size"?: number;
     }
+    /**
+     * `<sk-input>` is a form-associated text field with label, hint, and error messaging.
+     */
     interface SkInput {
         "accessibleLabel"?: string;
         /**
@@ -758,6 +795,10 @@ declare namespace LocalJSX {
          */
         "error"?: string | boolean;
         /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
           * @default ''
          */
         "hint"?: string;
@@ -765,71 +806,35 @@ declare namespace LocalJSX {
           * @default ''
          */
         "label"?: string;
-        "onSkBlur"?: (event: SkInputCustomEvent<string>) => void;
-        "onSkChange"?: (event: SkInputCustomEvent<string>) => void;
-        "onSkFocus"?: (event: SkInputCustomEvent<string>) => void;
-        "onSkInput"?: (event: SkInputCustomEvent<string>) => void;
+        "name"?: string;
+        "onSkBlur"?: (event: SkInputCustomEvent<SkFormControlDetail<string>>) => void;
+        "onSkChange"?: (event: SkInputCustomEvent<SkFormControlDetail<string>>) => void;
+        "onSkFocus"?: (event: SkInputCustomEvent<SkFormControlDetail<string>>) => void;
+        "onSkInput"?: (event: SkInputCustomEvent<SkFormControlDetail<string>>) => void;
         /**
           * @default ''
          */
         "placeholder"?: string;
         /**
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * @default false
+         */
+        "required"?: boolean;
+        /**
           * @default 'text'
          */
-        "type"?: 'text' | 'email' | 'password' | 'number' | 'search' | 'tel' | 'url';
+        "type"?: InputType;
         /**
           * @default ''
          */
         "value"?: string;
     }
-    interface SkRecordCard {
-        "accessibleLabel"?: string;
-        /**
-          * @default ''
-         */
-        "artist"?: string;
-        /**
-          * @default ''
-         */
-        "condition"?: 'VERY GOOD' | 'GOOD' | 'RARE' | 'NM' | 'VG' | 'VG+' | 'G' | '';
-        /**
-          * @default ''
-         */
-        "genre"?: string;
-        /**
-          * @default ''
-         */
-        "imageAlt"?: string;
-        /**
-          * @default ''
-         */
-        "imageSrc"?: string;
-        /**
-          * @default true
-         */
-        "inStock"?: boolean;
-        /**
-          * @default ''
-         */
-        "label"?: string;
-        "onSkAddToSelection"?: (event: SkRecordCardCustomEvent<MouseEvent | KeyboardEvent>) => void;
-        /**
-          * @default 0
-         */
-        "price"?: number;
-        /**
-          * @default ''
-         */
-        "recordTitle"?: string;
-        /**
-          * @default 'grid'
-         */
-        "variant"?: 'list' | 'grid' | 'detail';
-        /**
-          * @default ''
-         */
-        "year"?: string;
-    }
+    /**
+     * `<sk-select>` is a form-associated dropdown for choosing one option from a list.
+     */
     interface SkSelect {
         "accessibleLabel"?: string;
         /**
@@ -837,10 +842,18 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
           * @default ''
          */
         "label"?: string;
-        "onSkChange"?: (event: SkSelectCustomEvent<string | null>) => void;
+        "name"?: string;
+        "onSkBlur"?: (event: SkSelectCustomEvent<SkFormControlDetail<string | null>>) => void;
+        "onSkChange"?: (event: SkSelectCustomEvent<SkFormControlDetail<string | null>>) => void;
+        "onSkFocus"?: (event: SkSelectCustomEvent<SkFormControlDetail<string | null>>) => void;
+        "onSkInput"?: (event: SkSelectCustomEvent<SkFormControlDetail<string | null>>) => void;
         /**
           * @default []
          */
@@ -850,10 +863,17 @@ declare namespace LocalJSX {
          */
         "placeholder"?: string;
         /**
+          * @default false
+         */
+        "required"?: boolean;
+        /**
           * @default null
          */
         "value"?: string | null;
     }
+    /**
+     * `<sk-skeleton>` displays a loading placeholder with `aria-busy` semantics.
+     */
     interface SkSkeleton {
         /**
           * @default 'text-block'
@@ -932,6 +952,9 @@ declare namespace LocalJSX {
          */
         "variant"?: TagVariant;
     }
+    /**
+     * `<sk-text>` renders body copy at configurable sizes and alignment.
+     */
     interface SkText {
         /**
           * @default 'left'
@@ -942,6 +965,9 @@ declare namespace LocalJSX {
          */
         "size"?: 'lg' | 'md' | 'sm';
     }
+    /**
+     * `<sk-toggle>` is a form-associated switch for boolean settings.
+     */
     interface SkToggle {
         "accessibleLabel"?: string;
         /**
@@ -952,8 +978,19 @@ declare namespace LocalJSX {
           * @default false
          */
         "disabled"?: boolean;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * @default 'on'
+         */
+        "formValue"?: string;
         "label"?: string;
-        "onSkChange"?: (event: SkToggleCustomEvent<boolean>) => void;
+        "name"?: string;
+        "onSkBlur"?: (event: SkToggleCustomEvent<SkFormControlDetail<boolean>>) => void;
+        "onSkChange"?: (event: SkToggleCustomEvent<SkFormControlDetail<boolean>>) => void;
+        "onSkFocus"?: (event: SkToggleCustomEvent<SkFormControlDetail<boolean>>) => void;
     }
 
     interface SkButtonAttributes {
@@ -1004,34 +1041,25 @@ declare namespace LocalJSX {
     }
     interface SkInputAttributes {
         "value": string;
+        "name": string;
         "placeholder": string;
         "disabled": boolean;
-        "type": 'text' | 'email' | 'password' | 'number' | 'search' | 'tel' | 'url';
+        "required": boolean;
+        "readonly": boolean;
+        "type": InputType;
         "label": string;
         "hint": string;
         "error": string;
         "accessibleLabel": string;
     }
-    interface SkRecordCardAttributes {
-        "variant": 'list' | 'grid' | 'detail';
-        "recordTitle": string;
-        "artist": string;
-        "year": string;
-        "label": string;
-        "genre": string;
-        "condition": 'VERY GOOD' | 'GOOD' | 'RARE' | 'NM' | 'VG' | 'VG+' | 'G' | '';
-        "price": number;
-        "imageSrc": string;
-        "imageAlt": string;
-        "inStock": boolean;
-        "accessibleLabel": string;
-    }
     interface SkSelectAttributes {
         "options": string[] | string;
         "value": string | null;
+        "name": string;
         "label": string;
         "placeholder": string;
         "disabled": boolean;
+        "required": boolean;
         "accessibleLabel": string;
     }
     interface SkSkeletonAttributes {
@@ -1063,6 +1091,8 @@ declare namespace LocalJSX {
     interface SkToggleAttributes {
         "checked": boolean;
         "disabled": boolean;
+        "name": string;
+        "formValue": string;
         "label": string;
         "accessibleLabel": string;
     }
@@ -1075,7 +1105,6 @@ declare namespace LocalJSX {
         "sk-heading": Omit<SkHeading, keyof SkHeadingAttributes> & { [K in keyof SkHeading & keyof SkHeadingAttributes]?: SkHeading[K] } & { [K in keyof SkHeading & keyof SkHeadingAttributes as `attr:${K}`]?: SkHeadingAttributes[K] } & { [K in keyof SkHeading & keyof SkHeadingAttributes as `prop:${K}`]?: SkHeading[K] };
         "sk-icon": Omit<SkIcon, keyof SkIconAttributes> & { [K in keyof SkIcon & keyof SkIconAttributes]?: SkIcon[K] } & { [K in keyof SkIcon & keyof SkIconAttributes as `attr:${K}`]?: SkIconAttributes[K] } & { [K in keyof SkIcon & keyof SkIconAttributes as `prop:${K}`]?: SkIcon[K] };
         "sk-input": Omit<SkInput, keyof SkInputAttributes> & { [K in keyof SkInput & keyof SkInputAttributes]?: SkInput[K] } & { [K in keyof SkInput & keyof SkInputAttributes as `attr:${K}`]?: SkInputAttributes[K] } & { [K in keyof SkInput & keyof SkInputAttributes as `prop:${K}`]?: SkInput[K] };
-        "sk-record-card": Omit<SkRecordCard, keyof SkRecordCardAttributes> & { [K in keyof SkRecordCard & keyof SkRecordCardAttributes]?: SkRecordCard[K] } & { [K in keyof SkRecordCard & keyof SkRecordCardAttributes as `attr:${K}`]?: SkRecordCardAttributes[K] } & { [K in keyof SkRecordCard & keyof SkRecordCardAttributes as `prop:${K}`]?: SkRecordCard[K] };
         "sk-select": Omit<SkSelect, keyof SkSelectAttributes> & { [K in keyof SkSelect & keyof SkSelectAttributes]?: SkSelect[K] } & { [K in keyof SkSelect & keyof SkSelectAttributes as `attr:${K}`]?: SkSelectAttributes[K] } & { [K in keyof SkSelect & keyof SkSelectAttributes as `prop:${K}`]?: SkSelect[K] };
         "sk-skeleton": Omit<SkSkeleton, keyof SkSkeletonAttributes> & { [K in keyof SkSkeleton & keyof SkSkeletonAttributes]?: SkSkeleton[K] } & { [K in keyof SkSkeleton & keyof SkSkeletonAttributes as `attr:${K}`]?: SkSkeletonAttributes[K] } & { [K in keyof SkSkeleton & keyof SkSkeletonAttributes as `prop:${K}`]?: SkSkeleton[K] };
         "sk-spinner": Omit<SkSpinner, keyof SkSpinnerAttributes> & { [K in keyof SkSpinner & keyof SkSpinnerAttributes]?: SkSpinner[K] } & { [K in keyof SkSpinner & keyof SkSpinnerAttributes as `attr:${K}`]?: SkSpinnerAttributes[K] } & { [K in keyof SkSpinner & keyof SkSpinnerAttributes as `prop:${K}`]?: SkSpinner[K] };
@@ -1094,9 +1123,21 @@ declare module "@stencil/core" {
              * It can be used as a button or as a link, depending on whether the `href` property is set.
              */
             "sk-button": LocalJSX.IntrinsicElements["sk-button"] & JSXBase.HTMLAttributes<HTMLSkButtonElement>;
+            /**
+             * `<sk-caption>` renders secondary, supporting text with optional alignment.
+             */
             "sk-caption": LocalJSX.IntrinsicElements["sk-caption"] & JSXBase.HTMLAttributes<HTMLSkCaptionElement>;
+            /**
+             * `<sk-card>` groups related content with optional image and selection states.
+             */
             "sk-card": LocalJSX.IntrinsicElements["sk-card"] & JSXBase.HTMLAttributes<HTMLSkCardElement>;
+            /**
+             * `<sk-drawer>` is a slide-in panel with focus trap, Escape-to-close, and focus restore.
+             */
             "sk-drawer": LocalJSX.IntrinsicElements["sk-drawer"] & JSXBase.HTMLAttributes<HTMLSkDrawerElement>;
+            /**
+             * `<sk-heading>` renders semantic headings mapped from the `size` prop.
+             */
             "sk-heading": LocalJSX.IntrinsicElements["sk-heading"] & JSXBase.HTMLAttributes<HTMLSkHeadingElement>;
             /**
              * sk-icon: Scalable SVG icon component
@@ -1105,9 +1146,17 @@ declare module "@stencil/core" {
              * <sk-icon name="chevron" dir="left"></sk-icon>
              */
             "sk-icon": LocalJSX.IntrinsicElements["sk-icon"] & JSXBase.HTMLAttributes<HTMLSkIconElement>;
+            /**
+             * `<sk-input>` is a form-associated text field with label, hint, and error messaging.
+             */
             "sk-input": LocalJSX.IntrinsicElements["sk-input"] & JSXBase.HTMLAttributes<HTMLSkInputElement>;
-            "sk-record-card": LocalJSX.IntrinsicElements["sk-record-card"] & JSXBase.HTMLAttributes<HTMLSkRecordCardElement>;
+            /**
+             * `<sk-select>` is a form-associated dropdown for choosing one option from a list.
+             */
             "sk-select": LocalJSX.IntrinsicElements["sk-select"] & JSXBase.HTMLAttributes<HTMLSkSelectElement>;
+            /**
+             * `<sk-skeleton>` displays a loading placeholder with `aria-busy` semantics.
+             */
             "sk-skeleton": LocalJSX.IntrinsicElements["sk-skeleton"] & JSXBase.HTMLAttributes<HTMLSkSkeletonElement>;
             /**
              * <sk-spinner> is used as a sign that something is loading or being processed on a page.
@@ -1123,7 +1172,13 @@ declare module "@stencil/core" {
              * If variant is interactive, checkbox and radio attr will work, otherwise they will be ignored.
              */
             "sk-tag": LocalJSX.IntrinsicElements["sk-tag"] & JSXBase.HTMLAttributes<HTMLSkTagElement>;
+            /**
+             * `<sk-text>` renders body copy at configurable sizes and alignment.
+             */
             "sk-text": LocalJSX.IntrinsicElements["sk-text"] & JSXBase.HTMLAttributes<HTMLSkTextElement>;
+            /**
+             * `<sk-toggle>` is a form-associated switch for boolean settings.
+             */
             "sk-toggle": LocalJSX.IntrinsicElements["sk-toggle"] & JSXBase.HTMLAttributes<HTMLSkToggleElement>;
         }
     }

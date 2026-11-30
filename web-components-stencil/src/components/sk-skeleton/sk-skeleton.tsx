@@ -1,5 +1,8 @@
 import { Component, h, Host, Prop } from '@stencil/core';
 
+/**
+ * `<sk-skeleton>` displays a loading placeholder with `aria-busy` semantics.
+ */
 @Component({
   tag: 'sk-skeleton',
   styleUrl: './sk-skeleton.css',

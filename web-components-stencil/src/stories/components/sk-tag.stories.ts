@@ -81,12 +81,12 @@ Use the controls below to explore the tag variants, sizes, colors, and text cont
     label: {
       control: 'text',
       description: 'Text rendered through the `label` prop. When this is empty, the default slot content is shown instead.',
-      table: { interactive: 'Props' },
+      table: { category: 'Props' },
     },
     slotText: {
       control: 'text',
       description: 'Fallback text rendered in the default slot when `label` is empty.',
-      table: { interactive: 'Story Controls' },
+      table: { category: 'Story Controls' },
     },
     variant: {
       control: 'select',
@@ -94,7 +94,7 @@ Use the controls below to explore the tag variants, sizes, colors, and text cont
       description:
         'Visual style of the tag. `status` and `filled` variants are used for static and non-interactive tags. `interactive` is the only clickable variant and can be used for filtering and performing actions.',
       table: {
-        interactive: 'Props',
+        category: 'Props',
         defaultValue: { summary: TAG_VARIANT_DEFAULT },
       },
     },
@@ -103,7 +103,7 @@ Use the controls below to explore the tag variants, sizes, colors, and text cont
       options: colorOptions,
       description: 'Semantic color treatment applied to the tag. `success`, `warning`, `error`, `accent`, `secondary`, and `default`.',
       table: {
-        interactive: 'Props',
+        category: 'Props',
         defaultValue: { summary: TAG_COLOR_DEFAULT },
       },
     },
@@ -112,36 +112,36 @@ Use the controls below to explore the tag variants, sizes, colors, and text cont
       options: ['sm', 'md', 'lg'],
       description: 'Tag size `sm` | `md` | `lg`.',
       table: {
-        interactive: 'Props',
+        category: 'Props',
         defaultValue: { summary: 'sm' },
       },
     },
     checkbox: {
       control: 'boolean',
       description: 'Toggle mode for an interactive tag. Only applies when `variant="interactive"`.',
-      table: { interactive: 'Props' },
+      table: { category: 'Props' },
     },
     radio: {
       control: 'boolean',
       description: 'Radio mode for an interactive tag. Only applies when `variant="interactive"`.',
-      table: { interactive: 'Props' },
+      table: { category: 'Props' },
     },
     href: {
       control: 'text',
       description: 'Defines the target URL and automatically makes the tag behave as a link.',
-      table: { interactive: 'Props' },
+      table: { category: 'Props' },
     },
     external: {
       control: 'boolean',
       description: 'Opens the link in a new tab when `href` is set.',
-      table: { interactive: 'Props' },
+      table: { category: 'Props' },
     },
     skClick: {
       name: 'skClick',
       description: 'Emitted when a button or link tag is activated.',
       control: false,
       table: {
-        interactive: 'Events',
+        category: 'Events',
         type: { summary: 'CustomEvent<MouseEvent>' },
       },
     },
@@ -150,7 +150,7 @@ Use the controls below to explore the tag variants, sizes, colors, and text cont
       description: 'Emitted when a checkbox or radio tag changes checked state.',
       control: false,
       table: {
-        interactive: 'Events',
+        category: 'Events',
         type: { summary: 'CustomEvent<boolean>' },
       },
     },
@@ -159,7 +159,7 @@ Use the controls below to explore the tag variants, sizes, colors, and text cont
       description: 'Tag text content used when the `label` prop is not provided.',
       control: false,
       table: {
-        interactive: 'Slots',
+        category: 'Slots',
         type: { summary: 'text' },
       },
     },

@@ -32,6 +32,11 @@ const preview: Preview = {
     controls: {
       expanded: true,
     },
+    options: {
+      storySort: {
+        order: ['Getting Started', 'Components', 'Patterns'],
+      },
+    },
     // Storybook background values are intentionally token-based instead of hardcoded
     // hex colors. The actual visual colors come from the design tokens in
     // `src/global/tokens.css` and the `.dark` / `.light` theme classes.

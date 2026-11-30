@@ -1,31 +1,45 @@
 import type { Meta, StoryObj } from '@storybook/web-components';
 
-import { storyPage, storyStack, storySection } from '../storybook-helpers';
+import { defaultDocsParameters, joinAttributes, skArgTable, storyStage, wrapCustomElement } from '../storybook-helpers';
 
-const meta: Meta = {
+type HeadingStoryArgs = {
+  size: 'display' | 'lg' | 'md' | 'sm';
+  align: 'left' | 'center';
+  text: string;
+};
+
+const buildHeadingMarkup = (args: HeadingStoryArgs) =>
+  wrapCustomElement('sk-heading', joinAttributes([
+    ['size', args.size],
+    ['align', args.align],
+  ]), args.text);
+
+const defaultArgs: HeadingStoryArgs = {
+  size: 'md',
+  align: 'left',
+  text: 'Section heading',
+};
+
+const meta: Meta<HeadingStoryArgs> = {
   title: 'Components/Heading',
   component: 'sk-heading',
   tags: ['autodocs'],
-  parameters: {
-    layout: 'padded',
+  parameters: defaultDocsParameters('`<sk-heading>` maps `size` to semantic heading levels.'),
+  args: defaultArgs,
+  argTypes: {
+    size: { control: 'select', options: ['display', 'lg', 'md', 'sm'], ...skArgTable('Props') },
+    align: { control: 'select', options: ['left', 'center'], ...skArgTable('Props') },
+    text: { control: 'text', ...skArgTable('Story Controls') },
   },
+  render: (args) => storyStage(buildHeadingMarkup(args)),
 };
 
 export default meta;
 
-type Story = StoryObj;
+type Story = StoryObj<HeadingStoryArgs>;
 
-export const Overview: Story = {
-  render: () =>
-    storyPage(
-      storySection(
-        'Scales',
-        storyStack(
-          '<sk-heading size="display">形態</sk-heading>',
-          '<sk-heading size="lg">Graphic Form</sk-heading>',
-          '<sk-heading size="md">Spatial Memory</sk-heading>',
-          '<sk-heading size="sm">Geometric Reduction</sk-heading>',
-        ),
-      ),
-    ),
+export const Default: Story = {};
+
+export const Display: Story = {
+  args: { size: 'display', text: 'Display heading' },
 };

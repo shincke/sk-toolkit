@@ -1,27 +1,47 @@
 import type { Meta, StoryObj } from '@storybook/web-components';
 
-import { storyStage } from '../storybook-helpers';
-
-const defaultOptions = ['Tokyo', 'Osaka', 'Kyoto', 'Sapporo'];
+import {
+  defaultDocsParameters,
+  joinAttributes,
+  skArgTable,
+  storyStage,
+  wrapCustomElement,
+} from '../storybook-helpers';
 
 type SelectStoryArgs = {
+  name: string;
   label: string;
   placeholder: string;
-  options: string[];
-  value: string | null;
+  value: string;
+  options: string;
   disabled: boolean;
+  required: boolean;
   accessibleLabel?: string;
 };
 
-const renderSelect = (args: SelectStoryArgs) => {
-  const labelAttribute = args.label ? ` label="${args.label}"` : '';
-  const placeholderAttribute = ` placeholder="${args.placeholder}"`;
-  const valueAttribute = args.value ? ` value="${args.value}"` : '';
-  const disabledAttribute = args.disabled ? ' disabled' : '';
-  const accessibleLabelAttribute = args.accessibleLabel ? ` aria-label="${args.accessibleLabel}"` : '';
-  const optionsAttribute = ` options='${JSON.stringify(args.options)}'`;
+const buildSelectMarkup = (args: SelectStoryArgs) => {
+  const attributes = joinAttributes([
+    ['name', args.name],
+    ['label', args.label],
+    ['placeholder', args.placeholder],
+    ['value', args.value],
+    ['options', args.options],
+    ['disabled', args.disabled],
+    ['required', args.required],
+    ['aria-label', args.accessibleLabel],
+  ]);
 
-  return storyStage(`<sk-select${labelAttribute}${placeholderAttribute}${optionsAttribute}${valueAttribute}${disabledAttribute}${accessibleLabelAttribute}></sk-select>`);
+  return wrapCustomElement('sk-select', attributes);
+};
+
+const defaultArgs: SelectStoryArgs = {
+  name: 'city',
+  label: 'City',
+  placeholder: 'Select a city',
+  value: '',
+  options: 'Tokyo,Osaka,Kyoto',
+  disabled: false,
+  required: false,
 };
 
 const meta: Meta<SelectStoryArgs> = {
@@ -29,65 +49,35 @@ const meta: Meta<SelectStoryArgs> = {
   component: 'sk-select',
   tags: ['autodocs'],
   parameters: {
-    layout: 'padded',
+    ...defaultDocsParameters('`<sk-select>` is a form-associated dropdown with parsed `options` and native select semantics.'),
+    actions: { handles: ['skChange', 'skInput', 'skFocus', 'skBlur'] },
   },
-  args: {
-    label: 'City',
-    placeholder: 'Select city...',
-    options: defaultOptions,
-    value: null,
-    disabled: false,
-    accessibleLabel: 'City',
-  },
-  // set up controls for the component's properties in Storybook
-  // read more: https://storybook.js.org/docs/essentials/controls#configuration
+  args: defaultArgs,
   argTypes: {
-    label: {
-      control: 'text',
-    },
-    placeholder: {
-      control: 'text',
-    },
-    options: {
-      control: 'object',
-    },
-    value: {
-      control: 'select',
-      options: [null, ...defaultOptions],
-    },
-    disabled: {
-      control: 'boolean',
-    },
-    accessibleLabel: {
-      control: 'text',
-      name: 'aria-label',
-    },
+    name: { control: 'text', ...skArgTable('Props') },
+    label: { control: 'text', ...skArgTable('Props') },
+    placeholder: { control: 'text', ...skArgTable('Props') },
+    value: { control: 'text', description: 'Selected option value.', ...skArgTable('Props') },
+    options: { control: 'text', description: 'Comma-separated or JSON array string.', ...skArgTable('Props') },
+    disabled: { control: 'boolean', ...skArgTable('Props') },
+    required: { control: 'boolean', ...skArgTable('Props') },
+    accessibleLabel: { control: 'text', name: 'aria-label', ...skArgTable('Props') },
   },
-  render: renderSelect,
+  render: (args) => storyStage(buildSelectMarkup(args), 'story-stage-clean story-stage-centered'),
 };
 
 export default meta;
 
 type Story = StoryObj<SelectStoryArgs>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  parameters: { docs: { source: { code: buildSelectMarkup(defaultArgs) } } },
+};
 
 export const WithValue: Story = {
-  args: {
-    value: 'Kyoto',
-  },
+  args: { value: 'Osaka' },
 };
 
 export const Disabled: Story = {
-  args: {
-    disabled: true,
-    value: 'Tokyo',
-  },
-};
-
-export const NoLabel: Story = {
-  args: {
-    label: '',
-    accessibleLabel: 'City',
-  },
+  args: { disabled: true },
 };
