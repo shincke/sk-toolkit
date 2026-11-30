@@ -12,12 +12,26 @@ type TagStoryArgs = {
   variant: TagVariant;
   color: TagColor;
   size: 'sm' | 'md' | 'lg';
+  checkbox?: boolean;
+  radio?: boolean;
+  href?: string;
+  external?: boolean;
   skClick?: never;
+  skChange?: never;
   defaultSlot?: never;
 };
 
 const buildTagMarkup = (args: TagStoryArgs) => {
-  const attributes = [`variant="${args.variant}"`, `color="${args.color}"`, `size="${args.size}"`, args.label ? `label="${args.label}"` : ''].filter(Boolean);
+  const attributes = [
+    `variant="${args.variant}"`,
+    `color="${args.color}"`,
+    `size="${args.size}"`,
+    args.checkbox ? 'checkbox' : '',
+    args.radio ? 'radio' : '',
+    args.href ? `href="${args.href}"` : '',
+    args.href && args.external ? 'external' : '',
+    args.label ? `label="${args.label}"` : '',
+  ].filter(Boolean);
 
   const content = args.label ? '' : args.slotText;
 
@@ -43,14 +57,21 @@ const meta: Meta<TagStoryArgs> = {
   parameters: {
     layout: 'padded',
     actions: {
-      handles: ['skClick'],
+      handles: ['skClick', 'skChange'],
     },
     docs: {
       page: docsPageTemplate,
       description: {
-        component: `sk-tag is a small label for quick recognition and navigation.
+        component: `\`<sk-tag>\` is a small label for quick recognition and navigation.
+
 ## API
-Use the controls below to explore the tag variants, sizes, colors, and text content. Clear the label control to preview slot-based content.
+Use the controls below to explore the tag variants, sizes, colors, and text content.
+
+- \`status\` and \`filled\` are static tags.
+- \`interactive\` is the only clickable variant.
+- \`checkbox\` and \`radio\` only work when the tag is interactive.
+- \`href\` makes the tag behave as a link.
+- the default slot can render text when \`label\` is empty.
         `,
       },
     },
@@ -60,16 +81,12 @@ Use the controls below to explore the tag variants, sizes, colors, and text cont
     label: {
       control: 'text',
       description: 'Text rendered through the `label` prop. When this is empty, the default slot content is shown instead.',
-      table: {
-        interactive: 'Props',
-      },
+      table: { interactive: 'Props' },
     },
     slotText: {
       control: 'text',
       description: 'Fallback text rendered in the default slot when `label` is empty.',
-      table: {
-        interactive: 'Story Controls',
-      },
+      table: { interactive: 'Story Controls' },
     },
     variant: {
       control: 'select',
@@ -99,13 +116,42 @@ Use the controls below to explore the tag variants, sizes, colors, and text cont
         defaultValue: { summary: 'sm' },
       },
     },
+    checkbox: {
+      control: 'boolean',
+      description: 'Toggle mode for an interactive tag. Only applies when `variant="interactive"`.',
+      table: { interactive: 'Props' },
+    },
+    radio: {
+      control: 'boolean',
+      description: 'Radio mode for an interactive tag. Only applies when `variant="interactive"`.',
+      table: { interactive: 'Props' },
+    },
+    href: {
+      control: 'text',
+      description: 'Defines the target URL and automatically makes the tag behave as a link.',
+      table: { interactive: 'Props' },
+    },
+    external: {
+      control: 'boolean',
+      description: 'Opens the link in a new tab when `href` is set.',
+      table: { interactive: 'Props' },
+    },
     skClick: {
       name: 'skClick',
-      description: 'Emitted when the user clicks a interactive tag.',
+      description: 'Emitted when a button or link tag is activated.',
       control: false,
       table: {
         interactive: 'Events',
         type: { summary: 'CustomEvent<MouseEvent>' },
+      },
+    },
+    skChange: {
+      name: 'skChange',
+      description: 'Emitted when a checkbox or radio tag changes checked state.',
+      control: false,
+      table: {
+        interactive: 'Events',
+        type: { summary: 'CustomEvent<boolean>' },
       },
     },
     defaultSlot: {
@@ -125,11 +171,25 @@ export default meta;
 
 type Story = StoryObj<TagStoryArgs>;
 
-export const Default: Story = {
+export const Status: Story = {
+  args: {
+    variant: 'status',
+    color: 'success',
+    size: 'sm',
+    label: 'Published',
+    slotText: 'Published',
+  },
   parameters: {
     docs: {
       source: {
-        code: buildTagMarkup(defaultArgs),
+        code: buildTagMarkup({
+          ...defaultArgs,
+          variant: 'status',
+          color: 'success',
+          size: 'sm',
+          label: 'Published',
+          slotText: 'Published',
+        }),
       },
     },
   },
@@ -163,7 +223,7 @@ export const Filled: Story = {
   },
 };
 
-export const interactive: Story = {
+export const Interactive: Story = {
   args: {
     variant: 'interactive',
     color: 'default',
@@ -191,6 +251,98 @@ export const interactive: Story = {
   },
 };
 
+export const Checkbox: Story = {
+  args: {
+    variant: 'interactive',
+    color: 'default',
+    size: 'sm',
+    label: 'Research',
+    slotText: 'Research',
+    checkbox: true,
+  },
+  parameters: {
+    docs: {
+      disable: true,
+      description: {
+        story: 'Checkbox tags are toggle chips. They only work when the tag is interactive.',
+      },
+      source: {
+        code: buildTagMarkup({
+          ...defaultArgs,
+          variant: 'interactive',
+          color: 'default',
+          size: 'sm',
+          label: 'Research',
+          slotText: 'Research',
+          checkbox: true,
+        }),
+      },
+    },
+  },
+};
+
+export const Radio: Story = {
+  args: {
+    variant: 'interactive',
+    color: 'default',
+    size: 'sm',
+    label: 'Archive',
+    slotText: 'Archive',
+    radio: true,
+  },
+  parameters: {
+    docs: {
+      disable: true,
+      description: {
+        story: 'Radio tags behave like a single-select choice and emit `skChange` when selected.',
+      },
+      source: {
+        code: buildTagMarkup({
+          ...defaultArgs,
+          variant: 'interactive',
+          color: 'default',
+          size: 'sm',
+          label: 'Archive',
+          slotText: 'Archive',
+          radio: true,
+        }),
+      },
+    },
+  },
+};
+
+export const Link: Story = {
+  args: {
+    variant: 'interactive',
+    color: 'default',
+    size: 'sm',
+    label: 'Documentation',
+    slotText: 'Documentation',
+    href: 'https://example.com',
+    external: true,
+  },
+  parameters: {
+    docs: {
+      disable: true,
+      description: {
+        story: 'Link tags behave as anchors and emit `skClick` when activated.',
+      },
+      source: {
+        code: buildTagMarkup({
+          ...defaultArgs,
+          variant: 'interactive',
+          color: 'default',
+          size: 'sm',
+          label: 'Documentation',
+          slotText: 'Documentation',
+          href: 'https://example.com',
+          external: true,
+        }),
+      },
+    },
+  },
+};
+
 export const WithSlotContent: Story = {
   args: {
     label: '',
@@ -212,6 +364,34 @@ export const WithSlotContent: Story = {
           slotText: 'Archived',
           variant: 'status',
           color: 'secondary',
+          size: 'sm',
+        }),
+      },
+    },
+  },
+};
+
+export const WithIcon: Story = {
+  args: {
+    label: '',
+    slotText: '<sk-icon name="plus" slot="icon" aria-label="Add"></sk-icon>With icon',
+    variant: 'interactive',
+    color: 'default',
+    size: 'sm',
+  },
+  parameters: {
+    docs: {
+      disable: true,
+      description: {
+        story: 'Pass an icon through the named `icon` slot; the tag only renders the slot when content is present.',
+      },
+      source: {
+        code: buildTagMarkup({
+          ...defaultArgs,
+          label: '',
+          slotText: '<sk-icon name="plus" slot="icon" aria-label="Add"></sk-icon>With icon',
+          variant: 'interactive',
+          color: 'default',
           size: 'sm',
         }),
       },
