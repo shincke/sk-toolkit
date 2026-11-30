@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/web-components';
-
 import { SPINNER_SIZE_DEFAULT, type SpinnerSize } from '../../components/sk-spinner/sk-spinner.types';
 import { docsPageTemplate, storyStage } from '../storybook-helpers';
 
