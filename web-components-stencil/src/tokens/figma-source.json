@@ -28,7 +28,9 @@
         "--color-shadow": "#0A5A7A",
         "--font-display": "'Noto Serif JP', serif",
         "--font-sans": "'Inter', sans-serif",
-        "--font-mono": "'Space Mono', monospace"
+        "--font-mono": "'Space Mono', monospace",
+        "--font-heading": "'Jost', ui-sans-serif, system-ui, sans-serif",
+        "--font-body": "'Jost', ui-sans-serif, system-ui, sans-serif"
       }
     },
     "dark": {
@@ -58,7 +60,9 @@
         "--color-shadow": "#7040B8",
         "--font-display": "'Noto Serif JP', serif",
         "--font-sans": "'Inter', sans-serif",
-        "--font-mono": "'Space Mono', monospace"
+        "--font-mono": "'Space Mono', monospace",
+        "--font-heading": "'Jost', ui-sans-serif, system-ui, sans-serif",
+        "--font-body": "'Jost', ui-sans-serif, system-ui, sans-serif"
       }
     }
   },

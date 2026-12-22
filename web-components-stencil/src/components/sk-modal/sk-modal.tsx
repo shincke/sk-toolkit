@@ -9,6 +9,9 @@ import { MODAL_PLACEMENT_DEFAULT, MODAL_WIDTH_DEFAULT, type ModalPlacement } fro
  * focused element when it closes. Mark the element that should receive focus first with `autofocus`;
  * otherwise the first focusable element inside the dialog is used.
  *
+ * Every section (header, body, footer) shares one text pattern: titles use `sk-heading`, copy uses `sk-text`
+ * and small labels use `sk-caption`. Compose slotted content from those components rather than styling raw text.
+ *
  * @slot default - Modal body content
  * @slot header - Optional header (replaces the built-in heading row)
  * @slot footer - Optional footer content

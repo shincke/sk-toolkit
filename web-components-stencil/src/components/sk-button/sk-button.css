@@ -1,6 +1,6 @@
 :host {
   display: inline-block;
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
 }
 
 :host([full-width]) {
@@ -21,7 +21,7 @@
   border-radius: var(--radius-none);
   background: transparent;
   color: var(--color-text-primary);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 700;
   line-height: 1;

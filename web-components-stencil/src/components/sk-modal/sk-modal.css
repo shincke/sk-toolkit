@@ -38,6 +38,10 @@
   border: var(--border-hairline) solid var(--color-border);
   box-shadow: var(--shadow-offset-md);
   color: var(--color-text-primary);
+  /* One text pattern for header, body and footer, matching sk-text md, so unstyled slotted text lines up with it. */
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.65;
   transform: translateY(8px);
   transition: transform 0.25s ease;
 }

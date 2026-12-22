@@ -253,6 +253,8 @@ export namespace Components {
      * It traps focus, closes on Escape or a backdrop click, locks page scroll and restores focus to the previously
      * focused element when it closes. Mark the element that should receive focus first with `autofocus`;
      * otherwise the first focusable element inside the dialog is used.
+     * Every section (header, body, footer) shares one text pattern: titles use `sk-heading`, copy uses `sk-text`
+     * and small labels use `sk-caption`. Compose slotted content from those components rather than styling raw text.
      */
     interface SkModal {
         "accessibleLabel"?: string;
@@ -614,6 +616,8 @@ declare global {
      * It traps focus, closes on Escape or a backdrop click, locks page scroll and restores focus to the previously
      * focused element when it closes. Mark the element that should receive focus first with `autofocus`;
      * otherwise the first focusable element inside the dialog is used.
+     * Every section (header, body, footer) shares one text pattern: titles use `sk-heading`, copy uses `sk-text`
+     * and small labels use `sk-caption`. Compose slotted content from those components rather than styling raw text.
      */
     interface HTMLSkModalElement extends Components.SkModal, HTMLStencilElement {
         addEventListener<K extends keyof HTMLSkModalElementEventMap>(type: K, listener: (this: HTMLSkModalElement, ev: SkModalCustomEvent<HTMLSkModalElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -989,6 +993,8 @@ declare namespace LocalJSX {
      * It traps focus, closes on Escape or a backdrop click, locks page scroll and restores focus to the previously
      * focused element when it closes. Mark the element that should receive focus first with `autofocus`;
      * otherwise the first focusable element inside the dialog is used.
+     * Every section (header, body, footer) shares one text pattern: titles use `sk-heading`, copy uses `sk-text`
+     * and small labels use `sk-caption`. Compose slotted content from those components rather than styling raw text.
      */
     interface SkModal {
         "accessibleLabel"?: string;
@@ -1363,6 +1369,8 @@ declare module "@stencil/core" {
              * It traps focus, closes on Escape or a backdrop click, locks page scroll and restores focus to the previously
              * focused element when it closes. Mark the element that should receive focus first with `autofocus`;
              * otherwise the first focusable element inside the dialog is used.
+             * Every section (header, body, footer) shares one text pattern: titles use `sk-heading`, copy uses `sk-text`
+             * and small labels use `sk-caption`. Compose slotted content from those components rather than styling raw text.
              */
             "sk-modal": LocalJSX.IntrinsicElements["sk-modal"] & JSXBase.HTMLAttributes<HTMLSkModalElement>;
             /**

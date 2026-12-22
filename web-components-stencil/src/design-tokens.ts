@@ -28,6 +28,8 @@ export const SK_THEME_TOKENS = [
   '--font-display',
   '--font-sans',
   '--font-mono',
+  '--font-heading',
+  '--font-body',
 ] as const;
 
 export const SK_COLOR_TOKENS = [
@@ -61,6 +63,8 @@ export const SK_TYPOGRAPHY_TOKENS = [
   '--font-display',
   '--font-sans',
   '--font-mono',
+  '--font-heading',
+  '--font-body',
 ] as const;
 
 export const SK_GLOBAL_TOKENS = [

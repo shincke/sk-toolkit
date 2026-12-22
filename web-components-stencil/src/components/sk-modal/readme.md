@@ -12,6 +12,9 @@ It traps focus, closes on Escape or a backdrop click, locks page scroll and rest
 focused element when it closes. Mark the element that should receive focus first with `autofocus`;
 otherwise the first focusable element inside the dialog is used.
 
+Every section (header, body, footer) shares one text pattern: titles use `sk-heading`, copy uses `sk-text`
+and small labels use `sk-caption`. Compose slotted content from those components rather than styling raw text.
+
 ## Properties
 
 | Property          | Attribute           | Description | Type                | Default     |
