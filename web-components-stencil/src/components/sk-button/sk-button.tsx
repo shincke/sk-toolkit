@@ -1,5 +1,5 @@
 import { Component, Event, EventEmitter, h, Host, Prop, State } from '@stencil/core';
-import { ButtonSize, ButtonVariant, ButtonType } from './sk-button.types';
+import { ButtonAlign, ButtonSize, ButtonVariant, ButtonType, BUTTON_ALIGN_DEFAULT } from './sk-button.types';
 
 /**
  * <sk-button> triggers an action with a single click or tap and acts as a clear call to action.
@@ -19,6 +19,8 @@ import { ButtonSize, ButtonVariant, ButtonType } from './sk-button.types';
 export class SkButton {
   @Prop({ reflect: true }) variant: ButtonVariant = 'primary';
   @Prop({ reflect: true }) size: ButtonSize = 'md';
+  // `between` pushes the label and the trailing icon to opposite edges. Mostly useful together with `full-width`.
+  @Prop({ reflect: true }) align: ButtonAlign = BUTTON_ALIGN_DEFAULT;
   @Prop({ reflect: true }) disabled = false;
   @Prop({ reflect: true }) loading = false;
   @Prop({ reflect: true, attribute: 'full-width' }) fullWidth = false;
@@ -112,6 +114,7 @@ export class SkButton {
       'is-loading': this.loading,
       'is-full-width': this.fullWidth,
       'is-icon-only': this.iconOnly,
+      'is-align-between': this.align === 'between',
       'is-pressed': this.pressed === true,
     };
 

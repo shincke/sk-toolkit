@@ -5,7 +5,7 @@ import { h } from '@stencil/core';
  * Each icon is defined as JSX content while keeping the public API stable.
  */
 
-export type IconName = 'arrow' | 'plus' | 'close' | 'menu' | 'search' | 'chevron' | 'check' | 'external' | 'moon' | 'sun' | 'mail' | 'github' | 'instagram';
+export type IconName = 'arrow' | 'arrow-left' | 'arrow-up-right' | 'chart' | 'plus' | 'close' | 'menu' | 'search' | 'chevron' | 'check' | 'external' | 'moon' | 'sun' | 'mail' | 'github' | 'instagram';
 
 export type ChevronDirection = 'down' | 'up' | 'left' | 'right';
 
@@ -18,6 +18,24 @@ const icons: Record<IconName, IconDefinition> = {
   arrow: {
     viewBox: '0 0 16 16',
     render: () => [h('line', { x1: '2', y1: '8', x2: '14', y2: '8' }), h('polyline', { points: '9,3 14,8 9,13' })],
+  },
+  'arrow-left': {
+    viewBox: '0 0 16 16',
+    render: () => [h('line', { x1: '14', y1: '8', x2: '2', y2: '8' }), h('polyline', { points: '7,3 2,8 7,13' })],
+  },
+  'arrow-up-right': {
+    viewBox: '0 0 16 16',
+    render: () => [h('line', { x1: '3', y1: '13', x2: '13', y2: '3' }), h('polyline', { points: '5,3 13,3 13,11' })],
+  },
+  chart: {
+    viewBox: '0 0 16 16',
+    render: () => [
+      h('rect', { x: '2', y: '2', width: '12', height: '12' }),
+      h('line', { x1: '6', y1: '2', x2: '6', y2: '14' }),
+      h('line', { x1: '10', y1: '2', x2: '10', y2: '14' }),
+      h('line', { x1: '2', y1: '6', x2: '14', y2: '6' }),
+      h('line', { x1: '2', y1: '10', x2: '14', y2: '10' }),
+    ],
   },
   plus: {
     viewBox: '0 0 16 16',

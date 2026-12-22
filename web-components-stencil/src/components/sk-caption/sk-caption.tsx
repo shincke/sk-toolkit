@@ -11,7 +11,7 @@ import { Component, h, Host, Prop } from '@stencil/core';
   shadow: true,
 })
 export class SkCaption {
-  @Prop({ reflect: true }) align: 'left' | 'center' = 'left';
+  @Prop({ reflect: true }) align: 'left' | 'center' | 'right' = 'left';
 
   render() {
     return (

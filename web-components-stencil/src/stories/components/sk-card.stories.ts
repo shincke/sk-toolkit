@@ -7,6 +7,7 @@ type CardStoryArgs = {
   subtitle: string;
   variant: 'default' | 'image' | 'selected';
   selected: boolean;
+  interactive: boolean;
   imageSrc: string;
   imageAlt: string;
   body: string;
@@ -18,6 +19,7 @@ const buildCardMarkup = (args: CardStoryArgs) => {
     ['subtitle', args.subtitle],
     ['variant', args.variant],
     ['selected', args.selected],
+    ['interactive', args.interactive ? undefined : 'false'],
     ['image-src', args.imageSrc],
     ['image-alt', args.imageAlt],
   ]);
@@ -30,6 +32,7 @@ const defaultArgs: CardStoryArgs = {
   subtitle: 'Updated 2 hours ago',
   variant: 'default',
   selected: false,
+  interactive: true,
   imageSrc: '',
   imageAlt: '',
   body: 'Card body content placed in the default slot.',
@@ -49,6 +52,11 @@ const meta: Meta<CardStoryArgs> = {
     subtitle: { control: 'text', ...skArgTable('Props') },
     variant: { control: 'select', options: ['default', 'image', 'selected'], ...skArgTable('Props') },
     selected: { control: 'boolean', ...skArgTable('Props') },
+    interactive: {
+      control: 'boolean',
+      description: 'When false the card is purely informational: no button role, pointer cursor, or hover lift, so it can hold links and buttons.',
+      ...skArgTable('Props'),
+    },
     imageSrc: { control: 'text', name: 'image-src', ...skArgTable('Props') },
     imageAlt: { control: 'text', name: 'image-alt', ...skArgTable('Props') },
     body: { control: 'text', ...skArgTable('Story Controls') },
@@ -69,5 +77,14 @@ export const ImageVariant: Story = {
     subtitle: 'AMG Line',
     imageAlt: 'Vehicle placeholder',
     body: '',
+  },
+};
+
+export const Informational: Story = {
+  args: {
+    interactive: false,
+    cardTitle: 'Informational card',
+    subtitle: 'Not clickable',
+    body: 'Use interactive="false" when the card only presents content and hosts its own links or buttons.',
   },
 };

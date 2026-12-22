@@ -132,6 +132,28 @@ describe('sk-card', () => {
     expect(handler).toHaveBeenCalledTimes(1);
   });
 
+  it('drops button semantics and click handling when not interactive', async () => {
+    const { root, waitForChanges } = await render(<sk-card title="Graphic Form" interactive={false}></sk-card>);
+
+    const handler = vi.fn();
+    root.addEventListener('skClick', handler);
+
+    root.click();
+    await waitForChanges();
+
+    expect(root.hasAttribute('interactive')).toBe(false);
+    expect(root.getAttribute('role')).toBeNull();
+    expect(root.getAttribute('tabindex')).toBeNull();
+    expect(root.getAttribute('aria-label')).toBeNull();
+    expect(handler).not.toHaveBeenCalled();
+  });
+
+  it('is interactive by default', async () => {
+    const { root } = await render(<sk-card title="Graphic Form"></sk-card>);
+
+    expect(root.hasAttribute('interactive')).toBe(true);
+  });
+
   it('uses title as fallback accessible label', async () => {
     const { root } = await render(<sk-card title="Graphic Form"></sk-card>);
 

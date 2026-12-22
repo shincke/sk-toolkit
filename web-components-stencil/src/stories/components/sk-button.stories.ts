@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/web-components';
 
-import { BUTTON_SIZE_DEFAULT, BUTTON_TYPE_DEFAULT, BUTTON_VARIANT_DEFAULT, type ButtonSize, type ButtonType, type ButtonVariant } from '../../components/sk-button/sk-button.types';
+import { BUTTON_ALIGN_DEFAULT, BUTTON_SIZE_DEFAULT, BUTTON_TYPE_DEFAULT, BUTTON_VARIANT_DEFAULT, type ButtonAlign, type ButtonSize, type ButtonType, type ButtonVariant } from '../../components/sk-button/sk-button.types';
 import { docsPageTemplate, storyStage } from '../storybook-helpers';
 
 const variantOptions: ButtonVariant[] = ['primary', 'secondary', 'ghost', 'destructive'];
-const sizeOptions: ButtonSize[] = ['sm', 'md', 'lg'];
+const sizeOptions: ButtonSize[] = ['sm', 'md', 'lg', 'xl'];
+const alignOptions: ButtonAlign[] = ['center', 'between'];
 const iconOptions = ['none', 'plus', 'check', 'arrow'] as const;
 const typeOptions: ButtonType[] = ['button', 'submit', 'reset'];
 
@@ -15,6 +16,7 @@ type ButtonStoryArgs = {
   label: string;
   variant: ButtonVariant;
   size: ButtonSize;
+  align: ButtonAlign;
   disabled: boolean;
   loading: boolean;
   fullWidth: boolean;
@@ -55,6 +57,7 @@ const buildButtonMarkup = (args: ButtonStoryArgs) => {
   const attributes = [
     `variant="${args.variant}"`,
     `size="${args.size}"`,
+    args.align === BUTTON_ALIGN_DEFAULT ? '' : `align="${args.align}"`,
     `type="${args.type}"`,
     args.disabled ? 'disabled' : '',
     args.loading ? 'loading' : '',
@@ -86,6 +89,7 @@ const defaultArgs: ButtonStoryArgs = {
   label: 'Primary button',
   variant: BUTTON_VARIANT_DEFAULT,
   size: BUTTON_SIZE_DEFAULT,
+  align: BUTTON_ALIGN_DEFAULT,
   disabled: false,
   loading: false,
   fullWidth: false,
@@ -157,6 +161,15 @@ Use the controls below to explore the button states and API.
       table: {
         category: 'Props',
         defaultValue: { summary: BUTTON_SIZE_DEFAULT },
+      },
+    },
+    align: {
+      control: 'select',
+      options: alignOptions,
+      description: 'Horizontal distribution of the content. `between` pushes the label and trailing icon to opposite edges (use with `full-width`).',
+      table: {
+        category: 'Props',
+        defaultValue: { summary: BUTTON_ALIGN_DEFAULT },
       },
     },
     disabled: {

@@ -23,6 +23,28 @@ describe('sk-button', () => {
     expect(button?.classList.contains('size-lg')).toBe(true);
   });
 
+  it('supports the xl size', async () => {
+    const { root } = await render(<sk-button size="xl">Buy</sk-button>);
+
+    const button = root.shadowRoot?.querySelector('button');
+    expect(button?.classList.contains('size-xl')).toBe(true);
+  });
+
+  it('distributes content to the edges when align is between', async () => {
+    const { root } = await render(<sk-button align="between">View record</sk-button>);
+
+    const button = root.shadowRoot?.querySelector('button');
+    expect(root.getAttribute('align')).toBe('between');
+    expect(button?.classList.contains('is-align-between')).toBe(true);
+  });
+
+  it('keeps content centered by default', async () => {
+    const { root } = await render(<sk-button>Label</sk-button>);
+
+    const button = root.shadowRoot?.querySelector('button');
+    expect(button?.classList.contains('is-align-between')).toBe(false);
+  });
+
   it('disables the native button when disabled is set', async () => {
     const { root } = await render(<sk-button disabled>Disabled</sk-button>);
 

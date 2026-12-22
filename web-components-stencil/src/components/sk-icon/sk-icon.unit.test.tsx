@@ -28,6 +28,13 @@ describe('sk-icon', () => {
     expect(svg?.getAttribute('height')).toBe('24');
   });
 
+  it.each(['arrow-left', 'arrow-up-right', 'chart'] as const)('renders the %s icon', async (name) => {
+    const { root } = await render(<sk-icon name={name}></sk-icon>);
+
+    expect(root.shadowRoot?.querySelector('.icon-placeholder')).toBeNull();
+    expect(root.shadowRoot?.querySelector('svg')?.children.length).toBeGreaterThan(0);
+  });
+
   it('applies chevron direction', async () => {
     const { root } = await render(<sk-icon name="chevron" dir="left"></sk-icon>);
 

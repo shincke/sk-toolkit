@@ -10,6 +10,12 @@ describe('sk-caption', () => {
     expect(root.textContent).toContain('Fig. 01 - Osaka, 1970');
   });
 
+  it('applies right alignment', async () => {
+    const { root } = await render(<sk-caption align="right">Right caption</sk-caption>);
+
+    expect(root.shadowRoot?.querySelector('p')?.className).toContain('align-right');
+  });
+
   it('applies center alignment', async () => {
     const { root } = await render(<sk-caption align="center">Centered caption</sk-caption>);
 

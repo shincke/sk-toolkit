@@ -10,7 +10,7 @@ type IconStoryArgs = {
   accessibleLabel: string;
 };
 
-const iconNames = ['arrow', 'plus', 'close', 'menu', 'search', 'chevron', 'check', 'external', 'moon', 'sun', 'mail', 'github', 'instagram'];
+const iconNames = ['arrow', 'arrow-left', 'arrow-up-right', 'chart', 'plus', 'close', 'menu', 'search', 'chevron', 'check', 'external', 'moon', 'sun', 'mail', 'github', 'instagram'];
 
 const buildIconMarkup = (args: IconStoryArgs) => {
   const attributes = joinAttributes([
