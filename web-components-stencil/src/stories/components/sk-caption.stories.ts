@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/web-components';
 import { defaultDocsParameters, joinAttributes, skArgTable, storyStage, wrapCustomElement } from '../storybook-helpers';
 
 type CaptionStoryArgs = {
-  align: 'left' | 'center';
+  align: 'left' | 'center' | 'right';
   text: string;
 };
 
@@ -22,7 +22,7 @@ const meta: Meta<CaptionStoryArgs> = {
   parameters: defaultDocsParameters('`<sk-caption>` renders secondary text with optional alignment.'),
   args: defaultArgs,
   argTypes: {
-    align: { control: 'select', options: ['left', 'center'], ...skArgTable('Props') },
+    align: { control: 'select', options: ['left', 'center', 'right'], ...skArgTable('Props') },
     text: { control: 'text', description: 'Slot content for the story canvas.', ...skArgTable('Story Controls') },
   },
   render: (args) => storyStage(buildCaptionMarkup(args)),

@@ -13,18 +13,22 @@
       "import": "./dist/web-components-stencil/web-components-stencil.esm.js",
       "require": "./dist/web-components-stencil/web-components-stencil.cjs.js"
     },
-    "./tokens.css": "./dist/tokens.css",
-    "./design-tokens": {
-      "import": "./dist/design-tokens.js",
-      "types": "./dist/design-tokens.d.ts"
+    "./components": {
+      "import": "./dist/components/index.js",
+      "types": "./dist/components/index.d.ts"
     },
-    "./my-component": {
-      "import": "./dist/components/my-component.js",
-      "types": "./dist/components/my-component.d.ts"
+    "./components/*": {
+      "import": "./dist/components/*.js",
+      "types": "./dist/components/*.d.ts"
+    },
+    "./tokens.css": "./dist/web-components-stencil/tokens.css",
+    "./design-tokens": {
+      "import": "./dist/collection/design-tokens.js",
+      "types": "./dist/types/design-tokens.d.ts"
     },
     "./loader": {
       "import": "./loader/index.js",
-      "require": "./loader/index.cjs",
+      "require": "./loader/index.cjs.js",
       "types": "./loader/index.d.ts"
     }
   },

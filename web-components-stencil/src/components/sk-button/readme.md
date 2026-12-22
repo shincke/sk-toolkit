@@ -16,6 +16,7 @@ It can be used as a button or as a link, depending on whether the `href` propert
 | Property                | Attribute                 | Description | Type                                                   | Default     |
 | ----------------------- | ------------------------- | ----------- | ------------------------------------------------------ | ----------- |
 | `accessibleLabel`       | `aria-label`              |             | `string`                                               | `undefined` |
+| `align`                 | `align`                   |             | `"between" \| "center"`                                | `'center'`  |
 | `disabled`              | `disabled`                |             | `boolean`                                              | `false`     |
 | `download`              | `download`                |             | `string`                                               | `undefined` |
 | `focusableWhenDisabled` | `focusable-when-disabled` |             | `boolean`                                              | `false`     |
@@ -25,7 +26,7 @@ It can be used as a button or as a link, depending on whether the `href` propert
 | `loading`               | `loading`                 |             | `boolean`                                              | `false`     |
 | `pressed`               | `pressed`                 |             | `boolean`                                              | `undefined` |
 | `rel`                   | `rel`                     |             | `string`                                               | `undefined` |
-| `size`                  | `size`                    |             | `"lg" \| "md" \| "sm"`                                 | `'md'`      |
+| `size`                  | `size`                    |             | `"lg" \| "md" \| "sm" \| "xl"`                         | `'md'`      |
 | `target`                | `target`                  |             | `string`                                               | `undefined` |
 | `type`                  | `type`                    |             | `"button" \| "reset" \| "submit"`                      | `'button'`  |
 | `variant`               | `variant`                 |             | `"destructive" \| "ghost" \| "primary" \| "secondary"` | `'primary'` |

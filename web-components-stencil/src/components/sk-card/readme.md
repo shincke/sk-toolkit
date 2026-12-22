@@ -8,18 +8,21 @@
 ## Overview
 
 `<sk-card>` groups related content with optional image and selection states.
+By default the whole card is a button (`interactive`). Set `interactive="false"` for a purely informational
+card, which drops the button semantics, pointer cursor and hover lift so it can safely hold links and buttons.
 
 ## Properties
 
-| Property          | Attribute    | Description | Type                                 | Default     |
-| ----------------- | ------------ | ----------- | ------------------------------------ | ----------- |
-| `accessibleLabel` | `aria-label` |             | `string`                             | `undefined` |
-| `cardTitle`       | `title`      |             | `string`                             | `''`        |
-| `imageAlt`        | `image-alt`  |             | `string`                             | `''`        |
-| `imageSrc`        | `image-src`  |             | `string`                             | `''`        |
-| `selected`        | `selected`   |             | `boolean`                            | `false`     |
-| `subtitle`        | `subtitle`   |             | `string`                             | `''`        |
-| `variant`         | `variant`    |             | `"default" \| "image" \| "selected"` | `'default'` |
+| Property          | Attribute     | Description | Type                                 | Default     |
+| ----------------- | ------------- | ----------- | ------------------------------------ | ----------- |
+| `accessibleLabel` | `aria-label`  |             | `string`                             | `undefined` |
+| `cardTitle`       | `title`       |             | `string`                             | `''`        |
+| `imageAlt`        | `image-alt`   |             | `string`                             | `''`        |
+| `imageSrc`        | `image-src`   |             | `string`                             | `''`        |
+| `interactive`     | `interactive` |             | `boolean`                            | `true`      |
+| `selected`        | `selected`    |             | `boolean`                            | `false`     |
+| `subtitle`        | `subtitle`    |             | `string`                             | `''`        |
+| `variant`         | `variant`     |             | `"default" \| "image" \| "selected"` | `'default'` |
 
 
 ## Events

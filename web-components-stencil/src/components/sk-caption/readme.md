@@ -11,9 +11,9 @@
 
 ## Properties
 
-| Property | Attribute | Description | Type                 | Default  |
-| -------- | --------- | ----------- | -------------------- | -------- |
-| `align`  | `align`   |             | `"center" \| "left"` | `'left'` |
+| Property | Attribute | Description | Type                            | Default  |
+| -------- | --------- | ----------- | ------------------------------- | -------- |
+| `align`  | `align`   |             | `"center" \| "left" \| "right"` | `'left'` |
 
 
 ## Slots

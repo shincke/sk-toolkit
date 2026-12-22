@@ -4,6 +4,10 @@
   cursor: pointer;
 }
 
+:host(:not([interactive])) {
+  cursor: auto;
+}
+
 :host(:focus-visible) {
   outline: none;
 }
@@ -15,6 +19,7 @@
 
 .card {
   position: relative;
+  box-sizing: border-box;
   display: grid;
   width: 100%;
   min-height: 100%;
@@ -29,7 +34,7 @@
     background-color 0.18s ease;
 }
 
-:host(:hover) .card {
+:host([interactive]:hover) .card {
   transform: translate(-1px, -1px);
   box-shadow: var(--shadow-offset-sm);
 }

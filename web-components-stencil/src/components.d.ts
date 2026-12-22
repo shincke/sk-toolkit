@@ -5,19 +5,43 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { ButtonSize, ButtonType, ButtonVariant } from "./components/sk-button/sk-button.types";
+import { SkAccordionToggleDetail } from "./components/sk-accordion/sk-accordion.types";
+import { ButtonAlign, ButtonSize, ButtonType, ButtonVariant } from "./components/sk-button/sk-button.types";
 import { ChevronDirection, IconName } from "./utils/icons";
 import { InputType } from "./components/sk-input/sk-input.types";
 import { SkFormControlDetail } from "./utils/form-control";
+import { ModalPlacement } from "./components/sk-modal/sk-modal.types";
 import { SpinnerSize } from "./components/sk-spinner/sk-spinner.types";
 import { TagColor, TagSize, TagVariant } from "./components/sk-tag/sk-tag.types";
-export { ButtonSize, ButtonType, ButtonVariant } from "./components/sk-button/sk-button.types";
+export { SkAccordionToggleDetail } from "./components/sk-accordion/sk-accordion.types";
+export { ButtonAlign, ButtonSize, ButtonType, ButtonVariant } from "./components/sk-button/sk-button.types";
 export { ChevronDirection, IconName } from "./utils/icons";
 export { InputType } from "./components/sk-input/sk-input.types";
 export { SkFormControlDetail } from "./utils/form-control";
+export { ModalPlacement } from "./components/sk-modal/sk-modal.types";
 export { SpinnerSize } from "./components/sk-spinner/sk-spinner.types";
 export { TagColor, TagSize, TagVariant } from "./components/sk-tag/sk-tag.types";
 export namespace Components {
+    /**
+     * `<sk-accordion>` is a single disclosure row: a full-width trigger that shows or hides its content.
+     * Stack several of them for a list of collapsible sections. The component is uncontrolled by default
+     * (it toggles itself on click) and also accepts `open` from the outside, so a parent can keep only one
+     * section open by reacting to `skToggle`.
+     */
+    interface SkAccordion {
+        /**
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * @default ''
+         */
+        "label": string;
+        /**
+          * @default false
+         */
+        "open": boolean;
+    }
     /**
      * <sk-button> triggers an action with a single click or tap and acts as a clear call to action.
      * Variants express a hierarchy of importance so users can quickly identify the main, alternative, supplementary, and destructive actions on a page.
@@ -25,6 +49,10 @@ export namespace Components {
      */
     interface SkButton {
         "accessibleLabel"?: string;
+        /**
+          * @default 'center'
+         */
+        "align": ButtonAlign;
         /**
           * @default false
          */
@@ -70,10 +98,12 @@ export namespace Components {
         /**
           * @default 'left'
          */
-        "align": 'left' | 'center';
+        "align": 'left' | 'center' | 'right';
     }
     /**
      * `<sk-card>` groups related content with optional image and selection states.
+     * By default the whole card is a button (`interactive`). Set `interactive="false"` for a purely informational
+     * card, which drops the button semantics, pointer cursor and hover lift so it can safely hold links and buttons.
      */
     interface SkCard {
         "accessibleLabel"?: string;
@@ -89,6 +119,10 @@ export namespace Components {
           * @default ''
          */
         "imageSrc": string;
+        /**
+          * @default true
+         */
+        "interactive": boolean;
         /**
           * @default false
          */
@@ -213,6 +247,35 @@ export namespace Components {
           * @default ''
          */
         "value": string;
+    }
+    /**
+     * `<sk-modal>` is a centered (or top-aligned) dialog over a blurred backdrop.
+     * It traps focus, closes on Escape or a backdrop click, locks page scroll and restores focus to the previously
+     * focused element when it closes. Mark the element that should receive focus first with `autofocus`;
+     * otherwise the first focusable element inside the dialog is used.
+     */
+    interface SkModal {
+        "accessibleLabel"?: string;
+        /**
+          * @default true
+         */
+        "closeOnBackdrop": boolean;
+        /**
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * @default 'center'
+         */
+        "placement": ModalPlacement;
+        /**
+          * @default 480
+         */
+        "width": number | string;
     }
     /**
      * `<sk-select>` is a form-associated dropdown for choosing one option from a list.
@@ -364,6 +427,10 @@ export namespace Components {
         "setFocus": () => Promise<void>;
     }
 }
+export interface SkAccordionCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSkAccordionElement;
+}
 export interface SkButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSkButtonElement;
@@ -380,6 +447,10 @@ export interface SkInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSkInputElement;
 }
+export interface SkModalCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSkModalElement;
+}
 export interface SkSelectCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSkSelectElement;
@@ -393,6 +464,29 @@ export interface SkToggleCustomEvent<T> extends CustomEvent<T> {
     target: HTMLSkToggleElement;
 }
 declare global {
+    interface HTMLSkAccordionElementEventMap {
+        "skToggle": SkAccordionToggleDetail;
+    }
+    /**
+     * `<sk-accordion>` is a single disclosure row: a full-width trigger that shows or hides its content.
+     * Stack several of them for a list of collapsible sections. The component is uncontrolled by default
+     * (it toggles itself on click) and also accepts `open` from the outside, so a parent can keep only one
+     * section open by reacting to `skToggle`.
+     */
+    interface HTMLSkAccordionElement extends Components.SkAccordion, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSkAccordionElementEventMap>(type: K, listener: (this: HTMLSkAccordionElement, ev: SkAccordionCustomEvent<HTMLSkAccordionElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSkAccordionElementEventMap>(type: K, listener: (this: HTMLSkAccordionElement, ev: SkAccordionCustomEvent<HTMLSkAccordionElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLSkAccordionElement: {
+        prototype: HTMLSkAccordionElement;
+        new (): HTMLSkAccordionElement;
+    };
     interface HTMLSkButtonElementEventMap {
         "skClick": MouseEvent | KeyboardEvent;
         "skFocus": void;
@@ -431,6 +525,8 @@ declare global {
     }
     /**
      * `<sk-card>` groups related content with optional image and selection states.
+     * By default the whole card is a button (`interactive`). Set `interactive="false"` for a purely informational
+     * card, which drops the button semantics, pointer cursor and hover lift so it can safely hold links and buttons.
      */
     interface HTMLSkCardElement extends Components.SkCard, HTMLStencilElement {
         addEventListener<K extends keyof HTMLSkCardElementEventMap>(type: K, listener: (this: HTMLSkCardElement, ev: SkCardCustomEvent<HTMLSkCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -509,6 +605,29 @@ declare global {
     var HTMLSkInputElement: {
         prototype: HTMLSkInputElement;
         new (): HTMLSkInputElement;
+    };
+    interface HTMLSkModalElementEventMap {
+        "skClose": void;
+    }
+    /**
+     * `<sk-modal>` is a centered (or top-aligned) dialog over a blurred backdrop.
+     * It traps focus, closes on Escape or a backdrop click, locks page scroll and restores focus to the previously
+     * focused element when it closes. Mark the element that should receive focus first with `autofocus`;
+     * otherwise the first focusable element inside the dialog is used.
+     */
+    interface HTMLSkModalElement extends Components.SkModal, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSkModalElementEventMap>(type: K, listener: (this: HTMLSkModalElement, ev: SkModalCustomEvent<HTMLSkModalElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSkModalElementEventMap>(type: K, listener: (this: HTMLSkModalElement, ev: SkModalCustomEvent<HTMLSkModalElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLSkModalElement: {
+        prototype: HTMLSkModalElement;
+        new (): HTMLSkModalElement;
     };
     interface HTMLSkSelectElementEventMap {
         "skChange": SkFormControlDetail<string | null>;
@@ -610,6 +729,7 @@ declare global {
         new (): HTMLSkToggleElement;
     };
     interface HTMLElementTagNameMap {
+        "sk-accordion": HTMLSkAccordionElement;
         "sk-button": HTMLSkButtonElement;
         "sk-caption": HTMLSkCaptionElement;
         "sk-card": HTMLSkCardElement;
@@ -617,6 +737,7 @@ declare global {
         "sk-heading": HTMLSkHeadingElement;
         "sk-icon": HTMLSkIconElement;
         "sk-input": HTMLSkInputElement;
+        "sk-modal": HTMLSkModalElement;
         "sk-select": HTMLSkSelectElement;
         "sk-skeleton": HTMLSkSkeletonElement;
         "sk-spinner": HTMLSkSpinnerElement;
@@ -627,12 +748,37 @@ declare global {
 }
 declare namespace LocalJSX {
     /**
+     * `<sk-accordion>` is a single disclosure row: a full-width trigger that shows or hides its content.
+     * Stack several of them for a list of collapsible sections. The component is uncontrolled by default
+     * (it toggles itself on click) and also accepts `open` from the outside, so a parent can keep only one
+     * section open by reacting to `skToggle`.
+     */
+    interface SkAccordion {
+        /**
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * @default ''
+         */
+        "label"?: string;
+        "onSkToggle"?: (event: SkAccordionCustomEvent<SkAccordionToggleDetail>) => void;
+        /**
+          * @default false
+         */
+        "open"?: boolean;
+    }
+    /**
      * <sk-button> triggers an action with a single click or tap and acts as a clear call to action.
      * Variants express a hierarchy of importance so users can quickly identify the main, alternative, supplementary, and destructive actions on a page.
      * It can be used as a button or as a link, depending on whether the `href` property is set.
      */
     interface SkButton {
         "accessibleLabel"?: string;
+        /**
+          * @default 'center'
+         */
+        "align"?: ButtonAlign;
         /**
           * @default false
          */
@@ -681,10 +827,12 @@ declare namespace LocalJSX {
         /**
           * @default 'left'
          */
-        "align"?: 'left' | 'center';
+        "align"?: 'left' | 'center' | 'right';
     }
     /**
      * `<sk-card>` groups related content with optional image and selection states.
+     * By default the whole card is a button (`interactive`). Set `interactive="false"` for a purely informational
+     * card, which drops the button semantics, pointer cursor and hover lift so it can safely hold links and buttons.
      */
     interface SkCard {
         "accessibleLabel"?: string;
@@ -700,6 +848,10 @@ declare namespace LocalJSX {
           * @default ''
          */
         "imageSrc"?: string;
+        /**
+          * @default true
+         */
+        "interactive"?: boolean;
         "onSkClick"?: (event: SkCardCustomEvent<MouseEvent | KeyboardEvent>) => void;
         /**
           * @default false
@@ -831,6 +983,36 @@ declare namespace LocalJSX {
           * @default ''
          */
         "value"?: string;
+    }
+    /**
+     * `<sk-modal>` is a centered (or top-aligned) dialog over a blurred backdrop.
+     * It traps focus, closes on Escape or a backdrop click, locks page scroll and restores focus to the previously
+     * focused element when it closes. Mark the element that should receive focus first with `autofocus`;
+     * otherwise the first focusable element inside the dialog is used.
+     */
+    interface SkModal {
+        "accessibleLabel"?: string;
+        /**
+          * @default true
+         */
+        "closeOnBackdrop"?: boolean;
+        /**
+          * @default ''
+         */
+        "heading"?: string;
+        "onSkClose"?: (event: SkModalCustomEvent<void>) => void;
+        /**
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * @default 'center'
+         */
+        "placement"?: ModalPlacement;
+        /**
+          * @default 480
+         */
+        "width"?: number | string;
     }
     /**
      * `<sk-select>` is a form-associated dropdown for choosing one option from a list.
@@ -993,9 +1175,15 @@ declare namespace LocalJSX {
         "onSkFocus"?: (event: SkToggleCustomEvent<SkFormControlDetail<boolean>>) => void;
     }
 
+    interface SkAccordionAttributes {
+        "open": boolean;
+        "label": string;
+        "disabled": boolean;
+    }
     interface SkButtonAttributes {
         "variant": ButtonVariant;
         "size": ButtonSize;
+        "align": ButtonAlign;
         "disabled": boolean;
         "loading": boolean;
         "fullWidth": boolean;
@@ -1010,7 +1198,7 @@ declare namespace LocalJSX {
         "accessibleLabel": string;
     }
     interface SkCaptionAttributes {
-        "align": 'left' | 'center';
+        "align": 'left' | 'center' | 'right';
     }
     interface SkCardAttributes {
         "cardTitle": string;
@@ -1019,6 +1207,7 @@ declare namespace LocalJSX {
         "imageAlt": string;
         "variant": 'default' | 'image' | 'selected';
         "selected": boolean;
+        "interactive": boolean;
         "accessibleLabel": string;
     }
     interface SkDrawerAttributes {
@@ -1050,6 +1239,14 @@ declare namespace LocalJSX {
         "label": string;
         "hint": string;
         "error": string;
+        "accessibleLabel": string;
+    }
+    interface SkModalAttributes {
+        "open": boolean;
+        "heading": string;
+        "width": string;
+        "placement": ModalPlacement;
+        "closeOnBackdrop": boolean;
         "accessibleLabel": string;
     }
     interface SkSelectAttributes {
@@ -1098,6 +1295,7 @@ declare namespace LocalJSX {
     }
 
     interface IntrinsicElements {
+        "sk-accordion": Omit<SkAccordion, keyof SkAccordionAttributes> & { [K in keyof SkAccordion & keyof SkAccordionAttributes]?: SkAccordion[K] } & { [K in keyof SkAccordion & keyof SkAccordionAttributes as `attr:${K}`]?: SkAccordionAttributes[K] } & { [K in keyof SkAccordion & keyof SkAccordionAttributes as `prop:${K}`]?: SkAccordion[K] };
         "sk-button": Omit<SkButton, keyof SkButtonAttributes> & { [K in keyof SkButton & keyof SkButtonAttributes]?: SkButton[K] } & { [K in keyof SkButton & keyof SkButtonAttributes as `attr:${K}`]?: SkButtonAttributes[K] } & { [K in keyof SkButton & keyof SkButtonAttributes as `prop:${K}`]?: SkButton[K] };
         "sk-caption": Omit<SkCaption, keyof SkCaptionAttributes> & { [K in keyof SkCaption & keyof SkCaptionAttributes]?: SkCaption[K] } & { [K in keyof SkCaption & keyof SkCaptionAttributes as `attr:${K}`]?: SkCaptionAttributes[K] } & { [K in keyof SkCaption & keyof SkCaptionAttributes as `prop:${K}`]?: SkCaption[K] };
         "sk-card": Omit<SkCard, keyof SkCardAttributes> & { [K in keyof SkCard & keyof SkCardAttributes]?: SkCard[K] } & { [K in keyof SkCard & keyof SkCardAttributes as `attr:${K}`]?: SkCardAttributes[K] } & { [K in keyof SkCard & keyof SkCardAttributes as `prop:${K}`]?: SkCard[K] };
@@ -1105,6 +1303,7 @@ declare namespace LocalJSX {
         "sk-heading": Omit<SkHeading, keyof SkHeadingAttributes> & { [K in keyof SkHeading & keyof SkHeadingAttributes]?: SkHeading[K] } & { [K in keyof SkHeading & keyof SkHeadingAttributes as `attr:${K}`]?: SkHeadingAttributes[K] } & { [K in keyof SkHeading & keyof SkHeadingAttributes as `prop:${K}`]?: SkHeading[K] };
         "sk-icon": Omit<SkIcon, keyof SkIconAttributes> & { [K in keyof SkIcon & keyof SkIconAttributes]?: SkIcon[K] } & { [K in keyof SkIcon & keyof SkIconAttributes as `attr:${K}`]?: SkIconAttributes[K] } & { [K in keyof SkIcon & keyof SkIconAttributes as `prop:${K}`]?: SkIcon[K] };
         "sk-input": Omit<SkInput, keyof SkInputAttributes> & { [K in keyof SkInput & keyof SkInputAttributes]?: SkInput[K] } & { [K in keyof SkInput & keyof SkInputAttributes as `attr:${K}`]?: SkInputAttributes[K] } & { [K in keyof SkInput & keyof SkInputAttributes as `prop:${K}`]?: SkInput[K] };
+        "sk-modal": Omit<SkModal, keyof SkModalAttributes> & { [K in keyof SkModal & keyof SkModalAttributes]?: SkModal[K] } & { [K in keyof SkModal & keyof SkModalAttributes as `attr:${K}`]?: SkModalAttributes[K] } & { [K in keyof SkModal & keyof SkModalAttributes as `prop:${K}`]?: SkModal[K] };
         "sk-select": Omit<SkSelect, keyof SkSelectAttributes> & { [K in keyof SkSelect & keyof SkSelectAttributes]?: SkSelect[K] } & { [K in keyof SkSelect & keyof SkSelectAttributes as `attr:${K}`]?: SkSelectAttributes[K] } & { [K in keyof SkSelect & keyof SkSelectAttributes as `prop:${K}`]?: SkSelect[K] };
         "sk-skeleton": Omit<SkSkeleton, keyof SkSkeletonAttributes> & { [K in keyof SkSkeleton & keyof SkSkeletonAttributes]?: SkSkeleton[K] } & { [K in keyof SkSkeleton & keyof SkSkeletonAttributes as `attr:${K}`]?: SkSkeletonAttributes[K] } & { [K in keyof SkSkeleton & keyof SkSkeletonAttributes as `prop:${K}`]?: SkSkeleton[K] };
         "sk-spinner": Omit<SkSpinner, keyof SkSpinnerAttributes> & { [K in keyof SkSpinner & keyof SkSpinnerAttributes]?: SkSpinner[K] } & { [K in keyof SkSpinner & keyof SkSpinnerAttributes as `attr:${K}`]?: SkSpinnerAttributes[K] } & { [K in keyof SkSpinner & keyof SkSpinnerAttributes as `prop:${K}`]?: SkSpinner[K] };
@@ -1118,6 +1317,13 @@ declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
             /**
+             * `<sk-accordion>` is a single disclosure row: a full-width trigger that shows or hides its content.
+             * Stack several of them for a list of collapsible sections. The component is uncontrolled by default
+             * (it toggles itself on click) and also accepts `open` from the outside, so a parent can keep only one
+             * section open by reacting to `skToggle`.
+             */
+            "sk-accordion": LocalJSX.IntrinsicElements["sk-accordion"] & JSXBase.HTMLAttributes<HTMLSkAccordionElement>;
+            /**
              * <sk-button> triggers an action with a single click or tap and acts as a clear call to action.
              * Variants express a hierarchy of importance so users can quickly identify the main, alternative, supplementary, and destructive actions on a page.
              * It can be used as a button or as a link, depending on whether the `href` property is set.
@@ -1129,6 +1335,8 @@ declare module "@stencil/core" {
             "sk-caption": LocalJSX.IntrinsicElements["sk-caption"] & JSXBase.HTMLAttributes<HTMLSkCaptionElement>;
             /**
              * `<sk-card>` groups related content with optional image and selection states.
+             * By default the whole card is a button (`interactive`). Set `interactive="false"` for a purely informational
+             * card, which drops the button semantics, pointer cursor and hover lift so it can safely hold links and buttons.
              */
             "sk-card": LocalJSX.IntrinsicElements["sk-card"] & JSXBase.HTMLAttributes<HTMLSkCardElement>;
             /**
@@ -1150,6 +1358,13 @@ declare module "@stencil/core" {
              * `<sk-input>` is a form-associated text field with label, hint, and error messaging.
              */
             "sk-input": LocalJSX.IntrinsicElements["sk-input"] & JSXBase.HTMLAttributes<HTMLSkInputElement>;
+            /**
+             * `<sk-modal>` is a centered (or top-aligned) dialog over a blurred backdrop.
+             * It traps focus, closes on Escape or a backdrop click, locks page scroll and restores focus to the previously
+             * focused element when it closes. Mark the element that should receive focus first with `autofocus`;
+             * otherwise the first focusable element inside the dialog is used.
+             */
+            "sk-modal": LocalJSX.IntrinsicElements["sk-modal"] & JSXBase.HTMLAttributes<HTMLSkModalElement>;
             /**
              * `<sk-select>` is a form-associated dropdown for choosing one option from a list.
              */

@@ -3,6 +3,8 @@ import { renderImagePlaceholder } from '../../utils/image-placeholder';
 
 /**
  * `<sk-card>` groups related content with optional image and selection states.
+ * By default the whole card is a button (`interactive`). Set `interactive="false"` for a purely informational
+ * card, which drops the button semantics, pointer cursor and hover lift so it can safely hold links and buttons.
  *
  * @slot default - Card body content
  */
@@ -20,6 +22,7 @@ export class SkCard {
   @Prop() imageAlt = '';
   @Prop({ reflect: true }) variant: 'default' | 'image' | 'selected' = 'default';
   @Prop({ mutable: true, reflect: true }) selected = false;
+  @Prop({ reflect: true }) interactive = true;
   @Prop({ attribute: 'aria-label', mutable: true }) accessibleLabel?: string;
 
   @Event() skClick!: EventEmitter<MouseEvent | KeyboardEvent>;
@@ -32,6 +35,10 @@ export class SkCard {
   }
 
   private handleClick = (event: MouseEvent) => {
+    if (!this.interactive) {
+      return;
+    }
+
     if (this.variant === 'selected') {
       this.selected = !this.selected;
     }
@@ -40,6 +47,10 @@ export class SkCard {
   };
 
   private handleKeyDown = (event: KeyboardEvent) => {
+    if (!this.interactive) {
+      return;
+    }
+
     if (event.key !== 'Enter' && event.key !== ' ') {
       return;
     }
@@ -84,10 +95,10 @@ export class SkCard {
 
     return (
       <Host
-        role="button"
-        tabindex="0"
-        aria-label={this.getAccessibleLabel()}
-        aria-pressed={this.selected ? 'true' : 'false'}
+        role={this.interactive ? 'button' : undefined}
+        tabindex={this.interactive ? '0' : undefined}
+        aria-label={this.interactive ? this.getAccessibleLabel() : undefined}
+        aria-pressed={this.interactive ? (this.selected ? 'true' : 'false') : undefined}
         onClick={this.handleClick}
         onKeyDown={this.handleKeyDown}
       >

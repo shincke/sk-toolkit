@@ -1,0 +1,110 @@
+:host {
+  display: contents;
+}
+
+.backdrop {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  padding: var(--space-16);
+  background: color-mix(in srgb, var(--color-text-primary) 45%, transparent);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.backdrop.placement-center {
+  align-items: center;
+}
+
+.backdrop.placement-top {
+  align-items: flex-start;
+}
+
+.backdrop.is-open {
+  opacity: 1;
+}
+
+.panel {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(var(--sk-modal-width, 480px), 100%);
+  max-height: 100%;
+  background: var(--color-surface);
+  border: var(--border-hairline) solid var(--color-border);
+  box-shadow: var(--shadow-offset-md);
+  color: var(--color-text-primary);
+  transform: translateY(8px);
+  transition: transform 0.25s ease;
+}
+
+.panel.is-open {
+  transform: translateY(0);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding: var(--space-16) var(--space-24);
+  border-bottom: var(--border-hairline) solid var(--color-border);
+}
+
+/* A custom header owns its own spacing, so it can run edge to edge. */
+.header.header-custom {
+  display: block;
+  padding: 0;
+}
+
+.body {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.footer {
+  border-top: var(--border-hairline) solid var(--color-border);
+}
+
+.close-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border: var(--border-hairline) solid var(--color-border);
+  border-radius: var(--radius-none);
+  background: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.close-button:hover,
+.close-button:active {
+  background: var(--color-surface-elevated);
+}
+
+.close-button:focus {
+  outline: none;
+}
+
+.close-button:focus-visible {
+  box-shadow: 0 0 0 var(--border-strong) var(--color-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .panel,
+  .close-button {
+    transition-duration: 0.01ms;
+    transition-delay: 0ms;
+  }
+}

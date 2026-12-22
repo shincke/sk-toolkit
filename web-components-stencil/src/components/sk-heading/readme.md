@@ -30,11 +30,13 @@
 ### Used by
 
  - [sk-card](../sk-card)
+ - [sk-modal](../sk-modal)
 
 ### Graph
 ```mermaid
 graph TD;
   sk-card --> sk-heading
+  sk-modal --> sk-heading
   style sk-heading fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
